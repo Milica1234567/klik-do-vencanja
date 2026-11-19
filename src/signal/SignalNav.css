@@ -1,0 +1,171 @@
+.sig-nav {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 80;
+  height: var(--sig-nav-h);
+  pointer-events: none;
+}
+
+.sig-nav__bar {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  height: 100%;
+  width: min(100% - 1.5rem, var(--sig-max));
+  margin: 0.65rem auto 0;
+  padding: 0 1.1rem 0 1.25rem;
+  border: 1px solid transparent;
+  background: transparent;
+  transition:
+    background 0.4s var(--sig-ease),
+    border-color 0.4s var(--sig-ease),
+    backdrop-filter 0.4s var(--sig-ease);
+}
+
+.sig-nav--solid .sig-nav__bar,
+.sig-nav--open .sig-nav__bar {
+  background: rgba(9, 10, 12, 0.82);
+  border-color: var(--sig-line);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.sig-nav__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-family: var(--sig-font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--sig-bone);
+  text-decoration: none;
+  z-index: 2;
+}
+
+.sig-nav__mark {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--sig-coral);
+  box-shadow: 0 0 0 0 var(--sig-coral-glow);
+  animation: sig-pulse 2.8s var(--sig-ease) infinite;
+}
+
+@keyframes sig-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 var(--sig-coral-glow);
+  }
+  50% {
+    box-shadow: 0 0 0 8px transparent;
+  }
+}
+
+.sig-nav__burger {
+  display: none;
+  position: relative;
+  z-index: 2;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.sig-nav__burger span {
+  display: block;
+  width: 1.35rem;
+  height: 1.5px;
+  margin: 0.28rem auto;
+  background: var(--sig-bone);
+  transition: transform 0.35s var(--sig-ease), opacity 0.25s ease;
+}
+
+.sig-nav__burger.is-open span:first-child {
+  transform: translateY(5px) rotate(45deg);
+}
+
+.sig-nav__burger.is-open span:last-child {
+  transform: translateY(-5px) rotate(-45deg);
+}
+
+.sig-nav__links {
+  display: flex;
+  align-items: center;
+  gap: 1.35rem;
+}
+
+.sig-nav__links a {
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--sig-bone-dim);
+  transition: color 0.3s ease;
+}
+
+.sig-nav__links a:hover,
+.sig-nav__links a:focus-visible {
+  color: var(--sig-bone);
+}
+
+.sig-nav__cta {
+  margin-left: 0.4rem;
+  padding: 0.55rem 0.95rem;
+  border: 1px solid var(--sig-coral);
+  color: var(--sig-coral) !important;
+}
+
+.sig-nav__cta:hover,
+.sig-nav__cta:focus-visible {
+  background: var(--sig-coral);
+  color: var(--sig-ink) !important;
+}
+
+@media (max-width: 860px) {
+  .sig-nav__burger {
+    display: block;
+  }
+
+  .sig-nav__links {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1.6rem;
+    background: rgba(9, 10, 12, 0.97);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.35s var(--sig-ease), visibility 0.35s;
+  }
+
+  .sig-nav__links.is-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  .sig-nav__links a {
+    font-family: var(--sig-font-display);
+    font-size: 1.6rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    text-transform: none;
+    color: var(--sig-bone);
+  }
+
+  .sig-nav__cta {
+    margin: 0.8rem 0 0;
+    border-width: 1.5px;
+  }
+}
+
+body.sig-nav-open {
+  overflow: hidden;
+}

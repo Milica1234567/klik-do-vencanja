@@ -1,3 +1,4 @@
+﻿import Reveal from "../motion/Reveal";
 import "./Pricing.css";
 
 type PricingPlan = {
@@ -13,54 +14,54 @@ const pricingPlans: PricingPlan[] = [
   {
     name: "Essential",
     subtitle: "Za jednostavnu i elegantnu digitalnu pozivnicu",
-    price: "Od 90 €",
+    price: "Od 50 Ôé¼",
     features: [
       "Personalizovane boje i tipografija",
-      "Informacije o događaju",
+      "Informacije o doga─æaju",
       "Mapa lokacije",
-      "Prilagođeno mobilnim uređajima",
+      "Prilago─æeno mobilnim ure─æajima",
       "Link za jednostavno deljenje",
-      "Do dve izmene sadržaja",
+      "Do dve izmene sadr┼¥aja",
     ],
   },
   {
     name: "Signature",
     subtitle: "Za potpuno i interaktivno iskustvo za goste",
-    price: "Od 150 €",
+    price: "Od 100 Ôé¼",
     featured: true,
     features: [
       "Sve iz Essential paketa",
       "Interaktivna RSVP forma",
       "Potvrda dolaska u jednom kliku",
-      "Odbrojavanje do događaja",
+      "Odbrojavanje do doga─æaja",
       "Galerija fotografija",
       "Suptilne animacije",
-      "Odgovori gostiju sačuvani u tabeli",
-      "Podrška do dana događaja",
+      "Odgovori gostiju sa─ìuvani u tabeli",
+      "Podr┼íka do dana doga─æaja",
     ],
   },
   {
     name: "Exclusive",
     subtitle: "Za potpuno unikatan dizajn i dodatne funkcionalnosti",
-    price: "Od 250 €",
+    price: "Od 180 Ôé¼",
     features: [
       "Sve iz Signature paketa",
       "Dizajn kreiran potpuno od nule",
-      "Program i vremenska linija događaja",
+      "Program i vremenska linija doga─æaja",
       "Dress code i korisne informacije",
-      "Sekcija za smeštaj i preporuke",
-      "Višejezična verzija",
+      "Sekcija za sme┼ítaj i preporuke",
+      "Vi┼íejezi─ìna verzija",
       "Personalizovani domen",
       "Prioritetna izrada",
     ],
   },
   {
     name: "Po meri",
-    subtitle: "Za specifične ideje koje ne pripadaju standardnom paketu",
+    subtitle: "Za specifi─ìne ideje koje ne pripadaju standardnom paketu",
     price: "Po dogovoru",
     custom: true,
     features: [
-      "Više događaja ili lokacija",
+      "Vi┼íe doga─æaja ili lokacija",
       "Napredne RSVP opcije",
       "Video i posebne galerije",
       "Custom animacije",
@@ -74,27 +75,27 @@ function Pricing() {
   return (
     <section className="pricing" id="cenovnik">
       <div className="pricing_container">
-        <div className="pricing_heading">
+        <Reveal className="pricing_heading" kind="slide">
           <p className="pricing_overline">Paketi</p>
 
-          <h2>Odaberite iskustvo koje odgovara vašoj priči</h2>
+          <h2>Odaberite iskustvo koje odgovara va┼íoj pri─ìi</h2>
 
           <p className="pricing_intro">
-            Svaka pozivnica se prilagođava vašem događaju, stilu i detaljima
-            koji vaš dan čine posebnim.
+            Svaka pozivnica se prilago─æava va┼íem doga─æaju, stilu i detaljima
+            koji va┼í dan ─ìine posebnim.
           </p>
-        </div>
+        </Reveal>
 
         <div className="pricing_grid">
-          {pricingPlans.map((plan) => (
+          {pricingPlans.map((plan, index) => (
+            <Reveal className="pricing_rise" kind="up" delay={index * 0.08} key={plan.name}>
             <article
               className={`pricing_card ${
                 plan.featured ? "pricing_card--featured" : ""
               } ${plan.custom ? "pricing_card--custom" : ""}`}
-              key={plan.name}
             >
               {plan.featured && (
-                <span className="pricing_badge">Najčešći izbor</span>
+                <span className="pricing_badge">Naj─ìe┼í─çi izbor</span>
               )}
 
               <div className="pricing_card-header">
@@ -129,7 +130,7 @@ function Pricing() {
               <ul className="pricing_features">
                 {plan.features.map((feature) => (
                   <li key={feature}>
-                    <span aria-hidden="true">✓</span>
+                    <span aria-hidden="true">Ô£ô</span>
                     {feature}
                   </li>
                 ))}
@@ -141,14 +142,15 @@ function Pricing() {
                   plan.featured ? "pricing_button--featured" : ""
                 }`}
               >
-                Pošaljite upit
+                Po┼íaljite upit
               </a>
             </article>
+            </Reveal>
           ))}
         </div>
 
         <p className="pricing_note">
-          Konačna cena zavisi od obima sadržaja, izabranih funkcionalnosti i
+          Kona─ìna cena zavisi od obima sadr┼¥aja, izabranih funkcionalnosti i
           roka izrade.
         </p>
       </div>

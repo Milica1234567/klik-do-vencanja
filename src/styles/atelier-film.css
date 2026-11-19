@@ -1,0 +1,82 @@
+/* Signal Edition — ink, paper, one copper signal */
+.home-film {
+  --af-ink: #171310;
+  --af-ink-soft: #2a241e;
+  --af-paper: #f4efe7;
+  --af-mist: #e7e0d5;
+  --af-line: rgba(23, 19, 16, 0.12);
+  --af-signal: #b54a32;
+  --af-mute: rgba(23, 19, 16, 0.58);
+  --af-serif: "Instrument Serif", "Playfair Display", Georgia, serif;
+  --af-sans: "Outfit", "Montserrat", system-ui, sans-serif;
+  --af-pad: clamp(1.25rem, 4.5vw, 3.5rem);
+  --af-max: 1180px;
+  background: var(--af-paper);
+  color: var(--af-ink);
+  overflow-x: clip;
+}
+
+.home-film h1,
+.home-film h2,
+.home-film h3 {
+  font-family: var(--af-serif);
+  font-weight: 400;
+  letter-spacing: -0.04em;
+}
+
+.home-film a {
+  color: inherit;
+}
+
+.af-eyebrow {
+  margin: 0 0 0.75rem;
+  font-family: var(--af-sans);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--af-mute);
+}
+
+.af-lead {
+  margin: 1rem 0 0;
+  font-family: var(--af-sans);
+  font-size: clamp(0.98rem, 1.4vw, 1.1rem);
+  line-height: 1.65;
+  color: var(--af-mute);
+  max-width: 34rem;
+}
+
+.af-link {
+  display: inline-block;
+  font-family: var(--af-sans);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(23, 19, 16, 0.35);
+  padding-bottom: 0.18rem;
+}
+
+.af-btn,
+.home-film a.af-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.95rem 1.35rem;
+  background: var(--af-ink);
+  color: var(--af-paper);
+  font-family: var(--af-sans);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+}
+
+.home-film a.af-btn:hover {
+  background: var(--af-signal);
+}

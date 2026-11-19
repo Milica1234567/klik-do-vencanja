@@ -1,0 +1,5 @@
+.signal-home {
+  background: var(--sig-ink);
+  color: var(--sig-bone);
+  min-height: 100vh;
+}

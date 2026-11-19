@@ -1,0 +1,63 @@
+.colophon {
+  border-top: 1px solid var(--sig-line);
+  background: var(--sig-ink);
+  padding: 3rem 0 2.5rem;
+}
+
+.colophon__inner {
+  width: min(100% - 2 * var(--sig-pad), var(--sig-max));
+  margin: 0 auto;
+  display: grid;
+  gap: 1.75rem;
+}
+
+.colophon__name {
+  margin: 0;
+  font-family: var(--sig-font-display);
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+
+.colophon__tag {
+  margin: 0.55rem 0 0;
+  max-width: 28rem;
+  font-family: var(--sig-font-serif);
+  font-size: 1.05rem;
+  font-style: italic;
+  color: var(--sig-mute);
+}
+
+.colophon__nav,
+.colophon__socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem 1.35rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.colophon__nav a,
+.colophon__socials a {
+  font-family: var(--sig-font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--sig-bone-dim);
+  transition: color 0.25s ease;
+}
+
+.colophon__nav a:hover,
+.colophon__nav a:focus-visible,
+.colophon__socials a:hover,
+.colophon__socials a:focus-visible {
+  color: var(--sig-coral);
+}
+
+.colophon__copy {
+  margin: 0.5rem 0 0;
+  font-size: 0.8rem;
+  color: var(--sig-mute);
+}

@@ -1,0 +1,162 @@
+/* ─────────────────────────────────────────────────────────────
+   SIGNAL — visual system for Klik do venčanja
+   Nocturnal editorial: ink canvas, bone type, coral pulse
+   ───────────────────────────────────────────────────────────── */
+
+:root {
+  --sig-ink: #090a0c;
+  --sig-ink-soft: #12141a;
+  --sig-ink-lift: #1a1d26;
+  --sig-bone: #ede8df;
+  --sig-bone-dim: #c9c3b8;
+  --sig-mute: #6e6a63;
+  --sig-line: rgba(237, 232, 223, 0.12);
+  --sig-line-strong: rgba(237, 232, 223, 0.28);
+  --sig-coral: #ff5c39;
+  --sig-coral-deep: #e03f1c;
+  --sig-coral-glow: rgba(255, 92, 57, 0.35);
+
+  --sig-font-display: "Syne", "Arial Narrow", sans-serif;
+  --sig-font-serif: "Fraunces", "Times New Roman", serif;
+  --sig-font-body: "Manrope", system-ui, sans-serif;
+  --sig-font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --sig-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --sig-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --sig-pad: clamp(1.25rem, 4vw, 3.5rem);
+  --sig-max: 1240px;
+  --sig-nav-h: 4.25rem;
+
+  /* Bridge legacy token names so orphaned pages don't break */
+  --color-bg: var(--sig-ink);
+  --color-text: var(--sig-bone);
+  --font-display: var(--sig-font-display);
+  --font-body: var(--sig-font-body);
+  --font-script: var(--sig-font-serif);
+}
+
+html {
+  background: var(--sig-ink);
+  color-scheme: dark;
+}
+
+body {
+  background-color: var(--sig-ink);
+  color: var(--sig-bone);
+  font-family: var(--sig-font-body);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--sig-font-display);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 0.95;
+}
+
+::selection {
+  background: var(--sig-coral);
+  color: var(--sig-ink);
+}
+
+/* Shared utilities */
+.sig-kicker {
+  font-family: var(--sig-font-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--sig-coral);
+  margin: 0;
+}
+
+.sig-lede {
+  font-family: var(--sig-font-serif);
+  font-size: clamp(1.15rem, 2.2vw, 1.55rem);
+  font-weight: 400;
+  font-variation-settings: "SOFT" 50, "WONK" 0.4;
+  line-height: 1.45;
+  color: var(--sig-bone-dim);
+  margin: 0;
+}
+
+.sig-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  min-height: 3rem;
+  padding: 0.75rem 1.4rem;
+  border: 1px solid transparent;
+  border-radius: 0;
+  font-family: var(--sig-font-body);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background 0.35s var(--sig-ease),
+    color 0.35s var(--sig-ease),
+    border-color 0.35s var(--sig-ease),
+    transform 0.35s var(--sig-ease);
+}
+
+.sig-btn--solid {
+  background: var(--sig-coral);
+  color: var(--sig-ink);
+}
+
+.sig-btn--solid:hover,
+.sig-btn--solid:focus-visible {
+  background: var(--sig-bone);
+  color: var(--sig-ink);
+}
+
+.sig-btn--ghost {
+  background: transparent;
+  color: var(--sig-bone);
+  border-color: var(--sig-line-strong);
+}
+
+.sig-btn--ghost:hover,
+.sig-btn--ghost:focus-visible {
+  border-color: var(--sig-coral);
+  color: var(--sig-coral);
+}
+
+.sig-btn:focus-visible {
+  outline: 2px solid var(--sig-coral);
+  outline-offset: 3px;
+}
+
+.sig-link {
+  color: var(--sig-bone);
+  text-decoration: none;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  background-size: 0 1px;
+  transition: background-size 0.4s var(--sig-ease), color 0.3s ease;
+}
+
+.sig-link:hover,
+.sig-link:focus-visible {
+  background-size: 100% 1px;
+  color: var(--sig-coral);
+}
+
+/* Route wash on dark ground */
+.route-wash {
+  background: var(--sig-ink);
+}
+
+/* Embed mode stays clean */
+html.invite-embed body {
+  background: transparent;
+}

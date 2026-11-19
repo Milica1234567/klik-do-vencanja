@@ -1,0 +1,128 @@
+.craft {
+  padding: clamp(4rem, 9vw, 7.5rem) 0;
+  background:
+    linear-gradient(180deg, var(--sig-ink) 0%, var(--sig-ink-soft) 100%);
+  border-top: 1px solid var(--sig-line);
+}
+
+.craft__inner {
+  width: min(100% - 2 * var(--sig-pad), var(--sig-max));
+  margin: 0 auto;
+}
+
+.craft__head {
+  max-width: 34rem;
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+.craft__head h2 {
+  margin: 0.75rem 0 1rem;
+  font-size: clamp(2.3rem, 5.5vw, 4rem);
+}
+
+.craft__head em {
+  font-family: var(--sig-font-serif);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--sig-coral);
+}
+
+.craft__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: start;
+}
+
+.craft__visual {
+  margin: 0;
+  position: sticky;
+  top: calc(var(--sig-nav-h) + 1rem);
+}
+
+.craft__visual img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  filter: saturate(0.8) contrast(1.05);
+}
+
+.craft__spine {
+  position: relative;
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 1.6rem;
+  display: grid;
+  gap: 0;
+}
+
+.craft__rail {
+  position: absolute;
+  left: 0.35rem;
+  top: 0.4rem;
+  bottom: 0.4rem;
+  width: 1px;
+  background: var(--sig-line);
+  overflow: hidden;
+}
+
+.craft__progress {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--sig-coral);
+  transform-origin: top center;
+  transform: scaleY(0);
+}
+
+.craft__step {
+  position: relative;
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr);
+  gap: 0.75rem;
+  padding: 1.35rem 0;
+  border-bottom: 1px solid var(--sig-line);
+}
+
+.craft__dot {
+  position: absolute;
+  left: -1.38rem;
+  top: 1.7rem;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--sig-ink);
+  border: 1.5px solid var(--sig-coral);
+}
+
+.craft__n {
+  font-family: var(--sig-font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  color: var(--sig-mute);
+  padding-top: 0.35rem;
+}
+
+.craft__step h3 {
+  margin: 0 0 0.4rem;
+  font-size: 1.35rem;
+}
+
+.craft__step p {
+  margin: 0;
+  color: var(--sig-bone-dim);
+  line-height: 1.6;
+}
+
+@media (max-width: 860px) {
+  .craft__layout {
+    grid-template-columns: 1fr;
+  }
+
+  .craft__visual {
+    position: relative;
+    top: auto;
+    max-height: 420px;
+    overflow: hidden;
+  }
+}

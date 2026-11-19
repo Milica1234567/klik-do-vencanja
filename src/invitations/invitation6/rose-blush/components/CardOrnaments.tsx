@@ -17,8 +17,7 @@ const SETS: Record<
   ],
   detail: [
     { src: blushArt.floralCorner, className: "inv6-qb-orn inv6-qb-orn--tl" },
-    { src: blushArt.floralCorner, className: "inv6-qb-orn inv6-qb-orn--br" },
-    { src: blushArt.butterfly, className: "inv6-qb-orn inv6-qb-orn--mr" },
+    { src: blushArt.floralCorner, className: "inv6-qb-orn inv6-qb-orn--tr-corner" },
   ],
   reception: [
     { src: blushArt.floralCorner, className: "inv6-qb-orn inv6-qb-orn--tl" },

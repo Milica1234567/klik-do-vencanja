@@ -1,28 +1,43 @@
-import Benefits from "../components/Benefits/Benefits";
-import BenefitsThread from "../components/Benefits/BenefitsThread";
-import Hero from "../components/Hero/Hero";
-import InvitationShowcase from "../components/InvitationShowcase/InvitationShowcase";
-import SectionHandoff from "../components/layout/SectionHandoff";
-import Header from "../components/Header/Header";
-import Footer from "../components/Footer/Footer";
-import ContactsAtelier from "../components/Contacts/ContactsAtelier";
-import Pricing from "../components/Pricing/Pricing";
+import { useEffect } from "react";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+import SignalNav from "../signal/SignalNav";
+import NightOpen from "../signal/NightOpen";
+import Manifest from "../signal/Manifest";
+import Stage from "../signal/Stage";
+import Editions from "../signal/Editions";
+import Craft from "../signal/Craft";
+import Ledger from "../signal/Ledger";
+import Wire from "../signal/Wire";
+import Colophon from "../signal/Colophon";
+import "./HomePage.css";
 
 function HomePage() {
+  useEffect(() => {
+    const refresh = () => ScrollTrigger.refresh();
+    refresh();
+    window.addEventListener("load", refresh);
+    const timer = window.setTimeout(refresh, 600);
+    return () => {
+      window.removeEventListener("load", refresh);
+      window.clearTimeout(timer);
+    };
+  }, []);
+
   return (
-    <>
-      <Header />
+    <div className="signal-home">
+      <SignalNav variant="home" />
       <main>
-        <Hero />
-        <BenefitsThread />
-        <InvitationShowcase />
-        <SectionHandoff />
-        <Benefits />
-        <Pricing />
-        <ContactsAtelier />
+        <NightOpen />
+        <Manifest />
+        <Stage />
+        <Editions />
+        <Craft />
+        <Ledger />
+        <Wire />
       </main>
-      <Footer />
-    </>
+      <Colophon />
+    </div>
   );
 }
 
