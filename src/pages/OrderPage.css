@@ -1,17 +1,17 @@
 .order-page {
-  --order-ink: var(--sig-bone, #ede8df);
-  --order-accent: var(--sig-coral, #ff5c39);
-  --order-paper: var(--sig-ink, #090a0c);
-  --at-sans: var(--sig-font-body, system-ui, sans-serif);
-  --at-serif: var(--sig-font-serif, Georgia, serif);
-  --at-muted: var(--sig-mute, #6e6a63);
-  --at-line: rgba(237, 232, 223, 0.16);
+  --order-ink: #2b211a;
+  --order-accent: #7a563e;
+  --order-paper: #faf8f4;
+  --at-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --at-serif: "Cormorant Garamond", Georgia, serif;
+  --at-muted: #847366;
+  --at-line: rgba(43, 33, 26, 0.12);
   min-height: 70vh;
-  padding: calc(var(--sig-nav-h, 4.25rem) + 1.25rem) 0 clamp(4rem, 8vw, 6rem);
+  padding: 5.75rem 0 clamp(4rem, 8vw, 6rem);
   background:
     radial-gradient(
       ellipse at 100% 0%,
-      color-mix(in srgb, var(--order-accent) 12%, transparent),
+      color-mix(in srgb, var(--order-accent) 10%, transparent),
       transparent 42%
     ),
     var(--order-paper);
@@ -112,9 +112,10 @@
 }
 
 .order-page__panel {
-  padding: clamp(1.25rem, 3vw, 1.75rem);
-  background: var(--sig-ink-soft, #12141a);
-  border: 1px solid var(--at-line, rgba(237, 232, 223, 0.16));
+  padding: 0;
+  background: transparent;
+  border: 0;
+  max-width: 34rem;
 }
 
 .order-page__form {
@@ -172,17 +173,12 @@
   color: var(--order-ink);
   outline: none;
   transition: border-color 0.25s ease;
-  color-scheme: dark;
-}
-
-.order-page__field option {
-  background: #12141a;
-  color: #ede8df;
+  color-scheme: light;
 }
 
 .order-page__field textarea {
-  min-height: 6.5rem;
-  resize: vertical;
+  resize: none;
+  overflow: hidden;
   line-height: 1.5;
 }
 
@@ -208,7 +204,7 @@
   padding: 0.75rem 1.35rem;
   border: 0;
   background: var(--order-accent);
-  color: #090a0c;
+  color: #fff8f1;
   font-family: var(--at-sans, "Outfit", sans-serif);
   font-size: 0.72rem;
   font-weight: 500;

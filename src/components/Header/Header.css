@@ -18,11 +18,11 @@
 .header--page {
   min-height: 0;
   background-image: none;
-  background-color: #f4f1ea;
-  color: #2a221f;
+  background-color: #fff8f1;
+  color: #1c1712;
   clip-path: none;
   overflow: visible;
-  border-bottom: 1px solid rgba(28, 25, 23, 0.12);
+  border-bottom: 1px solid rgba(28, 23, 18, 0.12);
 }
 
 .header--page::before {

@@ -1,0 +1,122 @@
+.tariff {
+  padding: clamp(4rem, 8vw, 6.5rem) var(--folio-pad);
+  background: var(--folio-paper);
+}
+
+.tariff__head {
+  width: min(100%, var(--folio-max));
+  margin: 0 auto 2.5rem;
+  max-width: 34rem;
+}
+
+.tariff__head h2 {
+  margin: 0.65rem 0 0;
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+}
+
+.tariff__head em {
+  font-family: var(--folio-soft);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--folio-ember);
+}
+
+.tariff__lede {
+  margin: 1rem 0 0;
+  color: var(--folio-mute);
+  line-height: 1.55;
+}
+
+.tariff__list {
+  width: min(100%, var(--folio-max));
+  margin: 0 auto;
+  border-top: 1px solid var(--folio-line);
+}
+
+.tariff__row {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.2fr) auto;
+  gap: 1.25rem 2rem;
+  align-items: start;
+  padding: 1.6rem 0;
+  border-bottom: 1px solid var(--folio-line);
+}
+
+.tariff__row--featured {
+  background: linear-gradient(90deg, rgba(224, 78, 42, 0.08), transparent 60%);
+  margin: 0 calc(-1 * var(--folio-pad));
+  padding-left: var(--folio-pad);
+  padding-right: var(--folio-pad);
+}
+
+.tariff__badge {
+  display: inline-block;
+  margin-bottom: 0.45rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--folio-ember);
+}
+
+.tariff__identity h3 {
+  margin: 0;
+  font-size: 1.45rem;
+}
+
+.tariff__price {
+  margin: 0.4rem 0 0.45rem;
+  font-family: var(--folio-soft);
+  font-size: 1.55rem;
+  font-style: italic;
+}
+
+.tariff__blurb {
+  margin: 0;
+  color: var(--folio-mute);
+  font-size: 0.92rem;
+  line-height: 1.45;
+  max-width: 22rem;
+}
+
+.tariff__row ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.4rem 1rem;
+}
+
+.tariff__row li {
+  position: relative;
+  padding-left: 0.85rem;
+  font-size: 0.88rem;
+  color: var(--folio-mute);
+  line-height: 1.4;
+}
+
+.tariff__row li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.5em;
+  width: 0.35rem;
+  height: 0.35rem;
+  border-radius: 50%;
+  background: var(--folio-ember);
+}
+
+@media (max-width: 900px) {
+  .tariff__row {
+    grid-template-columns: 1fr;
+  }
+
+  .tariff__row ul {
+    grid-template-columns: 1fr;
+  }
+
+  .tariff__row .folio-btn {
+    justify-self: start;
+  }
+}

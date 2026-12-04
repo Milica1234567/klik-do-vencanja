@@ -1,0 +1,184 @@
+.wall {
+  position: relative;
+  isolation: isolate;
+  min-height: 100svh;
+  display: grid;
+  align-items: end;
+  overflow: clip;
+  background:
+    radial-gradient(ellipse 55% 45% at 12% 18%, rgba(255, 200, 150, 0.55), transparent 60%),
+    radial-gradient(ellipse 45% 40% at 88% 72%, rgba(215, 235, 228, 0.7), transparent 55%),
+    var(--folio-paper);
+}
+
+.wall__canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.wall__plate {
+  position: absolute;
+  margin: 0;
+  overflow: hidden;
+  background: #fff;
+  box-shadow:
+    0 18px 50px rgba(28, 23, 18, 0.12),
+    0 0 0 1px rgba(28, 23, 18, 0.05);
+}
+
+.wall__plate img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.wall__plate--a {
+  top: 4%;
+  left: 2%;
+  width: min(26vw, 280px);
+  aspect-ratio: 3 / 4.2;
+  transform: rotate(-7deg);
+  z-index: 2;
+}
+
+.wall__plate--b {
+  top: 3%;
+  right: 3%;
+  width: min(22vw, 240px);
+  aspect-ratio: 3 / 4.1;
+  transform: rotate(6deg);
+  z-index: 3;
+}
+
+.wall__plate--c {
+  top: 22%;
+  left: 24%;
+  width: min(18vw, 200px);
+  aspect-ratio: 3 / 4;
+  transform: rotate(3deg);
+  z-index: 1;
+  opacity: 0.95;
+}
+
+.wall__plate--d {
+  bottom: 22%;
+  left: 5%;
+  width: min(20vw, 220px);
+  aspect-ratio: 3 / 4.15;
+  transform: rotate(5deg);
+  z-index: 2;
+}
+
+.wall__plate--e {
+  top: 28%;
+  right: 14%;
+  width: min(24vw, 260px);
+  aspect-ratio: 3 / 4.2;
+  transform: rotate(-4deg);
+  z-index: 4;
+}
+
+.wall__plate--f {
+  bottom: 10%;
+  right: 2%;
+  width: min(18vw, 200px);
+  aspect-ratio: 3 / 4;
+  transform: rotate(8deg);
+  z-index: 1;
+  opacity: 0.93;
+}
+
+.wall__content {
+  position: relative;
+  z-index: 5;
+  width: min(100% - 2 * var(--folio-pad), 42rem);
+  margin: 0 auto;
+  padding: calc(var(--folio-nav) + 2rem) var(--folio-pad) 4.5rem;
+  text-align: center;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(255, 248, 241, 0.55) 18%,
+    rgba(255, 248, 241, 0.92) 48%,
+    var(--folio-paper) 100%
+  );
+}
+
+.wall__brand {
+  margin: 0.7rem 0 0;
+  font-size: clamp(3.4rem, 11vw, 6.8rem);
+  font-weight: 800;
+  line-height: 0.88;
+  letter-spacing: -0.06em;
+}
+
+.wall__brand-line {
+  display: block;
+}
+
+.wall__brand-line--accent {
+  color: var(--folio-ember);
+}
+
+.wall__lede {
+  margin: 1.25rem auto 0;
+  max-width: 30rem;
+  font-family: var(--folio-soft);
+  font-size: clamp(1.15rem, 2.2vw, 1.4rem);
+  font-weight: 400;
+  font-variation-settings: "SOFT" 40, "WONK" 0.5;
+  line-height: 1.4;
+  color: var(--folio-mute);
+}
+
+.wall__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.7rem;
+  margin-top: 1.6rem;
+}
+
+@media (max-width: 900px) {
+  .wall__plate--c,
+  .wall__plate--f {
+    display: none;
+  }
+
+  .wall__plate--a {
+    width: 34vw;
+    top: 7%;
+    left: 2%;
+  }
+
+  .wall__plate--b {
+    width: 28vw;
+    top: 5%;
+    right: 3%;
+  }
+
+  .wall__plate--d {
+    width: 30vw;
+    bottom: 28%;
+    left: 4%;
+  }
+
+  .wall__plate--e {
+    width: 32vw;
+    top: auto;
+    bottom: 26%;
+    right: 3%;
+  }
+}
+
+@media (max-width: 560px) {
+  .wall__plate--d {
+    display: none;
+  }
+
+  .wall__content {
+    padding-bottom: 3.5rem;
+  }
+}

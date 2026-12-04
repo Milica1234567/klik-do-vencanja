@@ -41,8 +41,14 @@ function ScrollToHash() {
   const { pathname, hash } = useLocation();
 
   useEffect(() => {
+    if ("scrollRestoration" in window.history) {
+      window.history.scrollRestoration = "manual";
+    }
+  }, []);
+
+  useEffect(() => {
     if (!hash) {
-      window.scrollTo(0, 0);
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
       return;
     }
 
@@ -62,7 +68,6 @@ function RouteWash() {
   const { pathname } = useLocation();
   const reduceMotion = useReducedMotion();
   const marketing =
-    pathname === "/" ||
     /^\/pozivnice\/[^/]+$/.test(pathname) ||
     /^\/poruci\/[^/]+$/.test(pathname);
 

@@ -34,8 +34,8 @@ function OrderPage() {
           <div className="order-page__shell">
             <p className="order-page__eyebrow">porudžbina</p>
             <h1 className="order-page__title">Template nije pronađen</h1>
-            <Link className="order-page__back" to="/#izdanja">
-              Nazad na izdanja
+            <Link className="order-page__back" to="/#pozivnice">
+              Nazad na pozivnice
             </Link>
           </div>
         </main>
@@ -152,7 +152,7 @@ function OrderPage() {
                   />
 
                   <fieldset className="order-page__group">
-                    <legend>Kako da vas nađemo</legend>
+                    <legend>Vaši podaci</legend>
                     <label className="order-page__field">
                       <span>Ime i prezime</span>
                       <input
@@ -231,12 +231,17 @@ function OrderPage() {
                       />
                     </label>
 
-                    <label className="order-page__field order-page__field--tall">
+                    <label className="order-page__field">
                       <span>Napomena (opciono)</span>
                       <textarea
                         name="napomena"
-                        rows={4}
+                        rows={1}
                         placeholder="Ton, boje, posebni zahtevi…"
+                        onInput={(e) => {
+                          const el = e.currentTarget;
+                          el.style.height = "auto";
+                          el.style.height = `${el.scrollHeight}px`;
+                        }}
                       />
                     </label>
                   </fieldset>

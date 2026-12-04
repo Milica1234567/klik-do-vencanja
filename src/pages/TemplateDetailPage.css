@@ -1,16 +1,16 @@
 .template-detail {
-  --template-ink: var(--sig-bone, #ede8df);
-  --template-accent: var(--sig-coral, #ff5c39);
-  --template-paper: var(--sig-ink, #090a0c);
-  --at-sans: var(--sig-font-body, system-ui, sans-serif);
-  --at-serif: var(--sig-font-serif, Georgia, serif);
-  --at-muted: var(--sig-mute, #6e6a63);
+  --template-ink: #2b211a;
+  --template-accent: #7a563e;
+  --template-paper: #faf8f4;
+  --at-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --at-serif: "Cormorant Garamond", Georgia, serif;
+  --at-muted: #847366;
   min-height: 70vh;
-  padding: calc(var(--sig-nav-h, 4.25rem) + 1.25rem) 0 clamp(4rem, 8vw, 6rem);
+  padding: 5.75rem 0 clamp(4rem, 8vw, 6rem);
   background:
     radial-gradient(
       ellipse at 0% 0%,
-      color-mix(in srgb, var(--template-accent) 14%, transparent),
+      color-mix(in srgb, var(--template-accent) 12%, transparent),
       transparent 42%
     ),
     var(--template-paper);
@@ -168,7 +168,7 @@
   min-height: 2.85rem;
   padding: 0.75rem 1.35rem;
   background: var(--template-accent);
-  color: #090a0c;
+  color: #fff8f1;
   font-family: var(--at-sans, "Outfit", sans-serif);
   font-size: 0.72rem;
   font-weight: 500;

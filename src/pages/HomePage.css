@@ -1,5 +1,5 @@
-.signal-home {
-  background: var(--sig-ink);
-  color: var(--sig-bone);
+.pearl-home {
+  background: var(--pearl-bg);
+  color: var(--pearl-ink);
   min-height: 100vh;
 }

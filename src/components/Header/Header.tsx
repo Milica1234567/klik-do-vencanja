@@ -1,12 +1,12 @@
-import SignalNav from "../../signal/SignalNav";
+import PearlNav from "../../atelier/PearlNav";
 
 type HeaderProps = {
   variant?: "landing" | "page";
 };
 
-/** Compatibility wrapper — marketing chrome is SignalNav. */
-function Header({ variant = "landing" }: HeaderProps) {
-  return <SignalNav variant={variant === "page" ? "page" : "home"} />;
+function Header({ variant: _variant }: HeaderProps) {
+  void _variant;
+  return <PearlNav />;
 }
 
 export default Header;

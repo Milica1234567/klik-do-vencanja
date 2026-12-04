@@ -1,42 +1,50 @@
-import { useEffect } from "react";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-
-import SignalNav from "../signal/SignalNav";
-import NightOpen from "../signal/NightOpen";
-import Manifest from "../signal/Manifest";
-import Stage from "../signal/Stage";
-import Editions from "../signal/Editions";
-import Craft from "../signal/Craft";
-import Ledger from "../signal/Ledger";
-import Wire from "../signal/Wire";
-import Colophon from "../signal/Colophon";
-import "./HomePage.css";
+import { useCallback, useEffect, useRef } from "react";
+import "../reference/styles/base.css";
+import { useReveal } from "../reference/hooks/useReveal";
+import Nav from "../reference/components/Nav";
+import Hero from "../reference/components/Hero";
+import QuestionsScene from "../reference/components/QuestionsScene";
+import CarouselSection from "../reference/components/CarouselSection";
+import WhySection from "../reference/components/WhySection";
+import HowItWorksSection from "../reference/components/HowItWorksSection";
+import type { HowItWorksHandle } from "../reference/components/HowItWorksSection";
+import PricingSection from "../reference/components/PricingSection";
+import ContactSection from "../reference/components/ContactSection";
+import FooterSection from "../reference/components/FooterSection";
+import LiveInviteModal from "../reference/components/LiveInviteModal";
 
 function HomePage() {
+  const pageRef = useRef<HTMLDivElement>(null);
+  const howRef = useRef<HowItWorksHandle>(null);
+
   useEffect(() => {
-    const refresh = () => ScrollTrigger.refresh();
-    refresh();
-    window.addEventListener("load", refresh);
-    const timer = window.setTimeout(refresh, 600);
+    document.documentElement.classList.add("kdv-ref");
+    document.body.classList.add("kdv-ref");
     return () => {
-      window.removeEventListener("load", refresh);
-      window.clearTimeout(timer);
+      document.documentElement.classList.remove("kdv-ref");
+      document.body.classList.remove("kdv-ref");
+      document.body.classList.remove("onhero");
     };
   }, []);
 
+  const handleDemoEnter = useCallback((id: string) => {
+    howRef.current?.triggerDemo(id);
+  }, []);
+
+  useReveal(pageRef, handleDemoEnter);
+
   return (
-    <div className="signal-home">
-      <SignalNav variant="home" />
-      <main>
-        <NightOpen />
-        <Manifest />
-        <Stage />
-        <Editions />
-        <Craft />
-        <Ledger />
-        <Wire />
-      </main>
-      <Colophon />
+    <div className="kdv-page" ref={pageRef}>
+      <Nav />
+      <Hero />
+      <QuestionsScene />
+      <CarouselSection />
+      <WhySection />
+      <HowItWorksSection ref={howRef} />
+      <PricingSection />
+      <ContactSection />
+      <FooterSection />
+      <LiveInviteModal theme={null} onClose={() => {}} />
     </div>
   );
 }

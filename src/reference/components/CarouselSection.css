@@ -1,0 +1,91 @@
+.dz {
+  padding: clamp(5rem, 10vw, 9rem) 0;
+  background: var(--oat);
+  overflow: hidden;
+}
+
+.dz__head {
+  padding: 0 var(--pad);
+  max-width: 1360px;
+  margin: 0 auto clamp(3rem, 6vw, 5rem);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.dz__head h2 {
+  font-size: clamp(2.6rem, 6.4vw, 6.2rem);
+  line-height: .98;
+  letter-spacing: -.025em;
+  max-width: 12ch;
+}
+
+.dz__head p {
+  max-width: 22rem;
+  margin: 0;
+  line-height: 1.6;
+  color: var(--soft);
+}
+
+/* Prilagođavanje originalnog InvitationShowcase karusela bojama i stilu sajta */
+.dz__showcase.invitation-showcase {
+  --color-cream: var(--cream);
+  --color-warm-beige: var(--oat);
+  --color-dusty-rose: var(--sage);
+  --color-terracotta: var(--ink);
+  --color-sage: var(--avo);
+  background-color: transparent;
+  color: var(--ink);
+  padding: 0;
+}
+
+.dz__showcase .invitation-showcase__container.site-container {
+  width: 100%;
+  max-width: none;
+}
+
+.dz__showcase .invitation-marquee {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+}
+
+.dz__showcase .invitation-card__frame {
+  border-radius: 26px;
+  background: var(--cream);
+  border: 1px solid rgba(43, 44, 30, 0.1);
+  box-shadow: 0 30px 40px -28px rgba(43, 44, 30, 0.45);
+}
+
+.dz__showcase .invitation-card__name {
+  font-family: var(--serif);
+  color: var(--ink);
+  font-weight: 400;
+}
+
+.dz__showcase .invitation-card__hint {
+  font-family: var(--sans);
+  color: var(--soft);
+}
+
+.dz__showcase .invitation-showcase__arrow {
+  background: var(--cream);
+  color: var(--ink);
+  border: 1px solid rgba(43, 44, 30, 0.22);
+  box-shadow: 0 12px 24px -16px rgba(43, 44, 30, 0.45);
+}
+
+.dz__showcase .invitation-showcase__arrow:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--cream);
+}
+
+.dz__showcase .invitation-showcase__arrow--prev {
+  left: var(--pad);
+}
+
+.dz__showcase .invitation-showcase__arrow--next {
+  right: var(--pad);
+}

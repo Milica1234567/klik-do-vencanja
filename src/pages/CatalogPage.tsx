@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 
 import Header from "../components/Header/Header";
@@ -7,23 +7,66 @@ import Reveal from "../components/motion/Reveal";
 import { invitationTemplates } from "../data/invitations";
 import "./CatalogPage.css";
 
+const LEAD_PART_1 = "Vaša priča, ";
+const LEAD_PART_2 = "u jednom linku.";
+const LEAD_FULL = LEAD_PART_1 + LEAD_PART_2;
+
 const catalogOrder = [
-  { slug: "invitation-1", name: "Vrata" },
+  { slug: "invitation-11", name: "Rubin" },
+  { slug: "invitation-1", name: "Aurelia" },
   { slug: "invitation-7", name: "Akvarel" },
-  { slug: "invitation-2", name: "Koverta" },
+  { slug: "invitation-2", name: "Velvet" },
   { slug: "invitation-8", name: "Monogram" },
-  { slug: "invitation-3", name: "Leto" },
-  { slug: "invitation-9", name: "Ornament" },
-  { slug: "invitation-4", name: "Biser" },
-  { slug: "invitation-10", name: "Veo" },
-  { slug: "invitation-5", name: "Soft Floral" },
-  { slug: "invitation-11", name: "Pečat" },
-  { slug: "invitation-6", name: "Blush" },
+  { slug: "invitation-3", name: "Amalfi" },
+  { slug: "invitation-9", name: "Ivory" },
+  { slug: "invitation-4", name: "Perla" },
+  { slug: "invitation-10", name: "Serena" },
+  { slug: "invitation-5", name: "Flora" },
+  { slug: "invitation-6", name: "Rosé" },
 ] as const;
 
 function CatalogPage() {
   const { slug } = useParams<{ slug?: string }>();
   const navigate = useNavigate();
+  const screenRef = useRef<HTMLDivElement>(null);
+  const [phoneScale, setPhoneScale] = useState({ scale: 1, height: "100%" });
+
+  useEffect(() => {
+    const el = screenRef.current;
+    if (!el) return;
+    const update = () => {
+      const w = el.clientWidth;
+      const h = el.clientHeight;
+      if (!w || !h) return;
+      const s = w / 390;
+      setPhoneScale({ scale: s, height: `${Math.round(h / s)}px` });
+    };
+    update();
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  const [typedCount, setTypedCount] = useState(() =>
+    typeof window !== "undefined" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      ? LEAD_FULL.length
+      : 0,
+  );
+
+  useEffect(() => {
+    if (typedCount >= LEAD_FULL.length) return;
+    const timer = window.setTimeout(() => {
+      setTypedCount((c) => c + 1);
+    }, 52);
+    return () => window.clearTimeout(timer);
+  }, [typedCount]);
+
+  const part1 = LEAD_PART_1.slice(0, typedCount);
+  const part2 =
+    typedCount > LEAD_PART_1.length
+      ? LEAD_PART_2.slice(0, typedCount - LEAD_PART_1.length)
+      : "";
+  const isTyping = typedCount < LEAD_FULL.length;
 
   const entries = useMemo(
     () =>
@@ -50,10 +93,13 @@ function CatalogPage() {
     <>
       <Header variant="page" />
       <main className="catalog">
-        <Reveal as="p" className="catalog__lead" kind="slide">
-          Vaša priča,
-          <em> u jednom linku.</em>
-        </Reveal>
+        <div className="catalog__head">
+          <p className="catalog__lead" aria-label={LEAD_FULL}>
+            <span>{part1}</span>
+            <em>{part2}</em>
+            {isTyping ? <span className="catalog__cursor" aria-hidden="true" /> : null}
+          </p>
+        </div>
 
         <div className="catalog__stage">
           <button
@@ -66,11 +112,17 @@ function CatalogPage() {
           </button>
 
           <div className="catalog-phone">
-            <div className="catalog-phone__screen">
+            <div className="catalog-phone__screen" ref={screenRef}>
               <iframe
                 key={selected.template.previewPath}
                 src={`${selected.template.previewPath}?embed=1`}
                 title={selected.name}
+                style={{
+                  width: "390px",
+                  height: phoneScale.height,
+                  transform: `scale(${phoneScale.scale})`,
+                  transformOrigin: "top left",
+                }}
               />
             </div>
           </div>

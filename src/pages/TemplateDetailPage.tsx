@@ -19,8 +19,8 @@ function TemplateDetailPage() {
           <div className="template-detail__shell">
             <p className="template-detail__eyebrow">pozivnice</p>
             <h1 className="template-detail__title">Template nije pronađen</h1>
-            <Link className="template-detail__back" to="/#izdanja">
-              Nazad na izdanja
+            <Link className="template-detail__back" to="/#pozivnice">
+              Nazad na pozivnice
             </Link>
           </div>
         </main>
@@ -51,8 +51,8 @@ function TemplateDetailPage() {
         }
       >
         <div className="template-detail__shell">
-          <Link className="template-detail__back" to="/#izdanja">
-              Nazad na izdanja
+          <Link className="template-detail__back" to="/#pozivnice">
+              Nazad na pozivnice
             </Link>
 
           <div className="template-detail__stage">

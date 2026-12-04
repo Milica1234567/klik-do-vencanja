@@ -1,0 +1,126 @@
+/* FOLIO — warm studio identity for Klik do venčanja */
+
+:root {
+  --folio-paper: #fff8f1;
+  --folio-paper-deep: #ffe9d2;
+  --folio-apricot: #ffc896;
+  --folio-mint: #d7ebe4;
+  --folio-ink: #1c1712;
+  --folio-mute: #6a5e52;
+  --folio-line: rgba(28, 23, 18, 0.12);
+  --folio-ember: #e04e2a;
+  --folio-ember-deep: #c43c1b;
+  --folio-teal: #1f4a3e;
+
+  --folio-display: "Bricolage Grotesque", "Arial Narrow", sans-serif;
+  --folio-soft: "Fraunces", Georgia, serif;
+  --folio-body: "Plus Jakarta Sans", system-ui, sans-serif;
+
+  --folio-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --folio-pad: clamp(1.25rem, 4vw, 3.25rem);
+  --folio-max: 1180px;
+  --folio-nav: 4.5rem;
+
+  --color-bg: var(--folio-paper);
+  --color-text: var(--folio-ink);
+  --font-display: var(--folio-display);
+  --font-body: var(--folio-body);
+  --font-script: var(--folio-soft);
+}
+
+html {
+  background: var(--folio-paper);
+  color-scheme: light;
+}
+
+body {
+  background: var(--folio-paper);
+  color: var(--folio-ink);
+  font-family: var(--folio-body);
+  font-weight: 450;
+  letter-spacing: -0.01em;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--folio-display);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+  color: var(--folio-ink);
+}
+
+::selection {
+  background: var(--folio-ember);
+  color: #fff8f1;
+}
+
+.folio-kicker {
+  margin: 0;
+  font-family: var(--folio-body);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--folio-ember);
+}
+
+.folio-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+  padding: 0.7rem 1.35rem;
+  border: 1.5px solid transparent;
+  border-radius: 999px;
+  font-family: var(--folio-body);
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform 0.35s var(--folio-ease),
+    background 0.35s var(--folio-ease),
+    color 0.35s var(--folio-ease),
+    border-color 0.35s var(--folio-ease);
+}
+
+.folio-btn:hover {
+  transform: translateY(-2px);
+}
+
+.folio-btn--ember {
+  background: var(--folio-ember);
+  color: #fff8f1;
+}
+
+.folio-btn--ember:hover,
+.folio-btn--ember:focus-visible {
+  background: var(--folio-ember-deep);
+  color: #fff;
+}
+
+.folio-btn--ghost {
+  background: transparent;
+  color: var(--folio-ink);
+  border-color: rgba(28, 23, 18, 0.22);
+}
+
+.folio-btn--ghost:hover,
+.folio-btn--ghost:focus-visible {
+  border-color: var(--folio-ink);
+  background: rgba(28, 23, 18, 0.04);
+}
+
+.folio-btn:focus-visible {
+  outline: 2px solid var(--folio-ember);
+  outline-offset: 3px;
+}
+
+.route-wash {
+  background: var(--folio-paper);
+}

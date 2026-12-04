@@ -1,0 +1,57 @@
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(43, 44, 30, .6);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+.modal.open {
+  display: flex;
+}
+
+.modal__box {
+  position: relative;
+}
+
+.modal .dev {
+  --h: min(88vh, 820px);
+}
+
+.modal .dev__screen {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+
+.modal .dev__screen::-webkit-scrollbar {
+  display: none;
+}
+
+.modal .inv {
+  zoom: var(--z, 1);
+  width: 390px;
+}
+
+.modal__x {
+  position: absolute;
+  top: 0;
+  right: -4rem;
+  width: 2.8rem;
+  height: 2.8rem;
+  border: 0;
+  background: var(--cream);
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+@media (max-width: 600px) {
+  .modal__x {
+    right: 0;
+    top: -3.2rem;
+  }
+}

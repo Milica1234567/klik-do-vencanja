@@ -1,13 +1,13 @@
 import type { InvitationTemplate } from "../types/invitation";
 
-const poster = (id: number) => `/carousel/invitation-${id}.jpg?v=6`;
+const poster = (id: number) => `/carousel/invitation-${id}.jpg?v=7`;
 
 export const invitationTemplates: InvitationTemplate[] = [
   {
     id: "invitation-1",
     slug: "invitation-1",
     title: "Ana i Marko",
-    cardName: "Vrata",
+    cardName: "Aurelia",
     category: "wedding",
     media: {
       type: "image",
@@ -24,7 +24,7 @@ export const invitationTemplates: InvitationTemplate[] = [
     id: "invitation-2",
     slug: "invitation-2",
     title: "Teodora i Stefan",
-    cardName: "Koverta",
+    cardName: "Velvet",
     category: "wedding",
     media: {
       type: "image",
@@ -41,7 +41,7 @@ export const invitationTemplates: InvitationTemplate[] = [
     id: "invitation-3",
     slug: "invitation-3",
     title: "Ana i Marko, leto",
-    cardName: "Leto",
+    cardName: "Amalfi",
     category: "wedding",
     media: {
       type: "image",
@@ -58,7 +58,7 @@ export const invitationTemplates: InvitationTemplate[] = [
     id: "invitation-4",
     slug: "invitation-4",
     title: "Milica i Miloš",
-    cardName: "Biser",
+    cardName: "Perla",
     category: "wedding",
     media: {
       type: "image",
@@ -75,7 +75,7 @@ export const invitationTemplates: InvitationTemplate[] = [
     id: "invitation-5",
     slug: "invitation-5",
     title: "Jelena i Stefan, cvetna",
-    cardName: "Soft Floral",
+    cardName: "Flora",
     category: "wedding",
     media: {
       type: "image",
@@ -92,7 +92,7 @@ export const invitationTemplates: InvitationTemplate[] = [
     id: "invitation-6",
     slug: "invitation-6",
     title: "Jelena i Stefan, blush",
-    cardName: "Blush",
+    cardName: "Rosé",
     category: "wedding",
     media: {
       type: "image",
@@ -143,7 +143,7 @@ export const invitationTemplates: InvitationTemplate[] = [
     id: "invitation-9",
     slug: "invitation-9",
     title: "Jelena i Nikola, detalj",
-    cardName: "Ornament",
+    cardName: "Ivory",
     category: "wedding",
     media: {
       type: "image",
@@ -160,7 +160,7 @@ export const invitationTemplates: InvitationTemplate[] = [
     id: "invitation-10",
     slug: "invitation-10",
     title: "Sofija i Aleksandar",
-    cardName: "Veo",
+    cardName: "Serena",
     category: "wedding",
     media: {
       type: "image",
@@ -177,7 +177,7 @@ export const invitationTemplates: InvitationTemplate[] = [
     id: "invitation-11",
     slug: "invitation-11",
     title: "Marija i Nikola",
-    cardName: "Pečat",
+    cardName: "Rubin",
     category: "wedding",
     media: {
       type: "image",

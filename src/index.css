@@ -1,9 +1,9 @@
 :root {
-  --color-bg: #090a0c;
-  --color-text: #ede8df;
-  --font-display: "Syne", "Arial Narrow", sans-serif;
-  --font-script: "Fraunces", "Times New Roman", serif;
-  --font-body: "Manrope", system-ui, sans-serif;
+  --color-bg: #faf8f4;
+  --color-text: #2b211a;
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-script: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Plus Jakarta Sans", system-ui, sans-serif;
 }
 
 * {
@@ -13,7 +13,7 @@
 html {
   scroll-behavior: auto;
   overflow-x: clip;
-  background: #090a0c;
+  background: #faf8f4;
 }
 
 html.invite-embed,
@@ -46,7 +46,7 @@ body {
   overflow-x: clip;
   font-family: var(--font-body);
   font-weight: 400;
-  background-color: #090a0c;
+  background-color: #faf8f4;
   color: var(--color-text);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -57,7 +57,7 @@ h2,
 h3,
 h4 {
   font-family: var(--font-display);
-  font-weight: 700;
+  font-weight: 500;
 }
 
 button,
