@@ -91,9 +91,14 @@ function QuestionsScene() {
       h2.style.transform = `translateY(${(1 - o2) * 20}px)`;
 
       /* mehurići — isto kao desktop (BD + ista animacija);
-         na mobilnom samo clamp X da ne iseče ivica */
+         na mobilnom: clamp X + razdvoji parove koji se lepe */
       const nB = BD.length;
       const edgePad = mobile ? 12 : 0;
+      /* iPhone: ova dva BD Y su skoro ista pa se preklape posle X-clamp */
+      const mobileY: Record<number, number> = {
+        2: 40,
+        9: 18,
+      };
       bubRefs.current.forEach((el, i) => {
         if (!el) return;
         el.textContent = BD[i][0];
@@ -101,7 +106,8 @@ function QuestionsScene() {
         el.style.visibility = "visible";
         const p = po(cl((A - (i / nB) * 0.9) / 0.08));
         const x = BD[i][1] * vw * k;
-        const y = BD[i][2] * vh;
+        const y =
+          (mobile && mobileY[i] != null ? mobileY[i] : BD[i][2]) * vh;
         let xx = lerp(x, 0, B);
         const yy = lerp(y, 0, B);
         const s = (0.6 + 0.4 * p) * (1 - B * 0.85);

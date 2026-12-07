@@ -318,10 +318,7 @@
     margin-top: .2rem;
   }
   .card li {
-    font-size: .8rem;
-  }
-  .card ul li:nth-child(3) {
-    display: none;
+    font-size: .78rem;
   }
   .bub {
     font-size: 0.82rem;

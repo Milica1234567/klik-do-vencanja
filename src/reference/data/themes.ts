@@ -114,9 +114,10 @@ export const CT: [number, number, number][] = [
   [23, 17, 0],
 ];
 
+/* Mobile card scatter — staggered like desktop, not a flat 2×2 */
 export const CTM: [number, number, number][] = [
-  [-24, -30, 0],
-  [-24, 35, 0],
-  [24, -30, 0],
-  [24, 35, 0],
+  [-26, -32, -2],
+  [-27, 14, 2],
+  [26, -12, 2],
+  [27, 34, -2],
 ];
