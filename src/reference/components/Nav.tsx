@@ -41,7 +41,18 @@ function Nav() {
 
   return (
     <nav className={`nav${open ? " nav--open" : ""}`}>
-      <Link className="nav__logo" to="/" onClick={close}>
+      <Link
+        className="nav__logo"
+        to="/"
+        aria-label="Početna — Klik do venčanja"
+        onClick={(e) => {
+          close();
+          if (location.pathname === "/") {
+            e.preventDefault();
+            window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+          }
+        }}
+      >
         Klik do venčanja
       </Link>
 

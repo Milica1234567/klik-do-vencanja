@@ -57,7 +57,18 @@ function PearlNav() {
       className={`pearl-nav${scrolled || open ? " pearl-nav--scrolled" : ""}${open ? " pearl-nav--open" : ""}`}
     >
       <div className="pearl-nav__inner">
-        <Link className="pearl-nav__brand" to="/" onClick={close}>
+        <Link
+          className="pearl-nav__brand"
+          to="/"
+          aria-label="Početna — Klik do venčanja"
+          onClick={(e) => {
+            close();
+            if (pathname === "/") {
+              e.preventDefault();
+              window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+            }
+          }}
+        >
           Klik do venčanja
         </Link>
 

@@ -37,6 +37,7 @@
   letter-spacing: -0.015em;
   color: var(--pearl-ink);
   text-decoration: none;
+  cursor: pointer;
 }
 
 .pearl-nav__links {
@@ -187,15 +188,15 @@
 
   .pearl-nav__panel a:not(.pearl-nav__cta) {
     display: block;
-    padding: 1.05rem 0;
+    padding: 0.85rem 0;
     border-bottom: 1px solid rgba(43, 44, 30, 0.12);
     text-decoration: none;
     color: var(--pearl-ink);
     font-family: var(--pearl-serif);
-    font-size: clamp(1.55rem, 7vw, 2.05rem);
+    font-size: clamp(1.2rem, 5vw, 1.45rem);
     font-weight: 500;
-    line-height: 1.15;
-    letter-spacing: -0.02em;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
   }
 
   .pearl-nav__panel a:not(.pearl-nav__cta):nth-last-of-type(2) {

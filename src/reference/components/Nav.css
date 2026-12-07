@@ -24,6 +24,8 @@ body.onhero .nav {
   font-size: 1.15rem;
   letter-spacing: 0.02em;
   text-decoration: none;
+  color: inherit;
+  cursor: pointer;
 }
 
 .nav__links {
@@ -197,14 +199,14 @@ body.onhero .nav__cta:hover {
 
   .nav__panel a:not(.nav__cta) {
     display: block;
-    padding: 1.05rem 0;
+    padding: 0.85rem 0;
     border-bottom: 1px solid rgba(255, 250, 242, 0.28);
     text-decoration: none;
     color: var(--cream);
     font-family: var(--serif);
-    font-size: clamp(1.55rem, 7vw, 2.05rem);
-    line-height: 1.15;
-    letter-spacing: -0.02em;
+    font-size: clamp(1.2rem, 5vw, 1.45rem);
+    line-height: 1.2;
+    letter-spacing: -0.015em;
     text-shadow: 0 1px 10px rgba(43, 44, 30, 0.35);
   }
 
