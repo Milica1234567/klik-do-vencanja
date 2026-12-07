@@ -77,6 +77,7 @@
   border-radius: 2.1rem;
   background: #1c1917;
   box-shadow: 0 28px 70px rgba(28, 23, 18, 0.18);
+  contain: layout paint;
 }
 
 .catalog-phone__screen {
@@ -87,6 +88,7 @@
   overflow: hidden;
   border-radius: 1.7rem;
   background: #111;
+  overscroll-behavior: contain;
 }
 
 .catalog-phone__screen::before {
@@ -108,6 +110,8 @@
   inset: 0 auto auto 0;
   transform-origin: top left;
   max-width: none;
+  will-change: auto;
+  backface-visibility: hidden;
 }
 
 .catalog-phone__viewport iframe {
@@ -186,11 +190,12 @@
     display: grid;
     grid-template-columns: auto minmax(10rem, auto);
     justify-content: center;
-    align-items: center;
+    align-content: start;
+    align-items: start;
     column-gap: clamp(1rem, 3vw, 2rem);
-    row-gap: 2.25rem;
-    padding-top: 7.25rem;
-    padding-bottom: 3.5rem;
+    row-gap: 1.5rem;
+    padding-top: 6.25rem;
+    padding-bottom: 2.5rem;
     min-height: auto;
   }
 
@@ -208,9 +213,10 @@
   }
 
   .catalog-phone__screen {
-    /* Width-led size — avoids iOS scroll svh jitter that rescales the phone */
-    width: min(280px, 58vw);
-    height: auto;
+    /* Fixed px — vw/svh jitter on iOS was rescaling the phone while scrolling */
+    width: 260px;
+    height: 563px;
+    aspect-ratio: auto;
     max-height: none;
   }
 
@@ -226,7 +232,8 @@
   }
 
   .catalog-phone__screen {
-    width: min(250px, 56vw);
+    width: 236px;
+    height: 511px;
   }
 
   .catalog__list button {
@@ -246,7 +253,8 @@
   }
 
   .catalog-phone__screen {
-    width: min(210px, 52vw);
+    width: 200px;
+    height: 433px;
   }
 
   .catalog__arrow {
@@ -273,7 +281,8 @@
   }
 
   .catalog-phone__screen {
-    width: min(180px, 42vw);
+    width: 170px;
+    height: 368px;
   }
 }
 

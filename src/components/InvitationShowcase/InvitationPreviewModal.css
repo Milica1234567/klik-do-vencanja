@@ -160,23 +160,29 @@
 
 @media (max-width: 600px) {
   .invitation-modal {
-    padding: 0.75rem;
-    align-items: end;
+    /* Center on phone — bottom sheet sat too low on tall iPhones */
+    padding: max(0.75rem, env(safe-area-inset-top, 0px))
+      0.75rem
+      max(0.75rem, env(safe-area-inset-bottom, 0px));
+    place-items: center;
+    align-items: center;
   }
 
   .invitation-modal__panel {
     width: 100%;
-    max-height: min(92dvh, 100%);
+    max-height: min(88svh, 100%);
     padding: 0.9rem 0.9rem 1.15rem;
-    border-radius: 22px 22px 18px 18px;
+    border-radius: 22px;
     overflow: auto;
+    -webkit-overflow-scrolling: touch;
   }
 
   .invitation-modal__media {
     border-radius: 16px;
     width: 100%;
-    height: min(68dvh, calc(100dvh - 11rem));
+    height: min(58svh, calc(88svh - 10.5rem));
     max-height: none;
+    flex: 0 1 auto;
   }
 
   .invitation-modal__video {

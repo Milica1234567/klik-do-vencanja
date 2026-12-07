@@ -25,44 +25,64 @@ const catalogOrder = [
   { slug: "invitation-6", name: "Rosé" },
 ] as const;
 
+const PHONE_DESIGN_W = 390;
+const PHONE_DESIGN_H = Math.round(PHONE_DESIGN_W * (19.5 / 9));
+
 function CatalogPage() {
   const { slug } = useParams<{ slug?: string }>();
   const navigate = useNavigate();
   const screenRef = useRef<HTMLDivElement>(null);
-  const [phoneScale, setPhoneScale] = useState({ scale: 1, height: 844 });
+  const viewportRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const el = screenRef.current;
-    if (!el) return;
+    const screen = screenRef.current;
+    const viewport = viewportRef.current;
+    if (!screen || !viewport) return;
 
-    const DESIGN_W = 390;
-    const DESIGN_H = Math.round(DESIGN_W * (19.5 / 9));
+    viewport.style.width = `${PHONE_DESIGN_W}px`;
+    viewport.style.height = `${PHONE_DESIGN_H}px`;
+
     let raf = 0;
     let lastW = 0;
+    let locked = false;
 
-    const update = () => {
+    const isMobileCatalog = () =>
+      window.matchMedia("(max-width: 980px)").matches;
+
+    const apply = (force = false) => {
       cancelAnimationFrame(raf);
       raf = requestAnimationFrame(() => {
-        const w = el.clientWidth;
+        const w = screen.clientWidth;
         if (!w) return;
-        // iOS URL-bar / scroll reflows jitter height; only react to real width changes.
-        if (Math.abs(w - lastW) < 1) return;
+        if (!force && locked) return;
+        if (!force && Math.abs(w - lastW) < 2) return;
         lastW = w;
-        setPhoneScale({
-          scale: w / DESIGN_W,
-          height: DESIGN_H,
-        });
+        viewport.style.transform = `scale(${w / PHONE_DESIGN_W})`;
+        // On phones, lock after first paint — scroll/URL-bar must not rescale.
+        if (isMobileCatalog()) locked = true;
       });
     };
 
-    update();
-    const ro = new ResizeObserver(update);
-    ro.observe(el);
-    window.addEventListener("orientationchange", update);
+    apply(true);
+
+    const onResize = () => apply(false);
+    const onOrientation = () => {
+      locked = false;
+      apply(true);
+    };
+
+    const ro = new ResizeObserver(onResize);
+    if (!isMobileCatalog()) {
+      ro.observe(screen);
+      window.addEventListener("resize", onResize);
+    }
+    window.addEventListener("orientationchange", onOrientation);
+
     return () => {
       cancelAnimationFrame(raf);
       ro.disconnect();
-      window.removeEventListener("orientationchange", update);
+      window.removeEventListener("resize", onResize);
+      window.removeEventListener("orientationchange", onOrientation);
     };
   }, [slug]);
   const [typedCount, setTypedCount] = useState(() =>
@@ -134,10 +154,11 @@ function CatalogPage() {
             <div className="catalog-phone__screen" ref={screenRef}>
               <div
                 className="catalog-phone__viewport"
+                ref={viewportRef}
                 style={{
-                  width: 390,
-                  height: phoneScale.height,
-                  transform: `scale(${phoneScale.scale})`,
+                  width: PHONE_DESIGN_W,
+                  height: PHONE_DESIGN_H,
+                  transform: "scale(0.54)",
                 }}
               >
                 <iframe
