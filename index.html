@@ -61,30 +61,34 @@
       content="Elegantna postavka sa pozivnicom za venčanje, cvećem i voštanim pečatom"
     />
     <script>
-      // Every entry, including the site root and GitHub Pages 404 recovery,
-      // stays on /uspomene before the app renders.
+      // Restore the original SPA URL encoded by public/404.html.
       (function (location) {
-        var path = location.pathname.replace(/\/+$/, "") || "/";
-        if (path === "/index.html") path = "/";
-        if (path === "/uspomene" && !location.search.startsWith("?/")) return;
-        window.history.replaceState(null, "", "/uspomene");
+        if (location.search.startsWith("?/")) {
+          var restoredUrl = location.search
+            .slice(1)
+            .split("&")
+            .map(function (part) {
+              return part.replace(/~and~/g, "&");
+            })
+            .join("?");
+
+          window.history.replaceState(
+            null,
+            "",
+            location.pathname.slice(0, -1) + restoredUrl + location.hash,
+          );
+        }
       })(window.location);
     </script>
-    <link
-      href="https://fonts.googleapis.com/css2?family=Allura&family=Instrument+Serif:ital@0;1&family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Outfit:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap"
-      rel="stylesheet"
-    />
     <title>Digitalne pozivnice za venčanje | Klik do venčanja</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Allura&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@300;400;500&display=swap"
       rel="stylesheet"
     />
     <link
-      href="https://fonts.googleapis.com/css2?family=Allura&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
       rel="stylesheet"
     />
     <script type="application/ld+json">

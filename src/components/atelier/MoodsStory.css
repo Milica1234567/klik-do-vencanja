@@ -1,0 +1,141 @@
+.moods {
+  position: relative;
+  height: 300vh;
+  background: linear-gradient(180deg, #efe8dc 0%, #e7dfd2 40%, #ddd4c4 100%);
+  color: #2a221c;
+}
+
+.moods__pin {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.moods__header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 3;
+  display: flex;
+  justify-content: space-between;
+  gap: 1.5rem;
+  align-items: end;
+  padding: clamp(1.2rem, 3.5vh, 2rem) clamp(1.25rem, 4.5vw, 3rem);
+}
+
+.moods__header h2 {
+  margin: 0;
+  font-size: clamp(2rem, 4.2vw, 3.2rem);
+  line-height: 1.02;
+  max-width: 18ch;
+}
+
+.moods__header h2 em {
+  display: block;
+  font-style: italic;
+  color: #6b5346;
+}
+
+.moods__aside {
+  margin: 0;
+  max-width: 16rem;
+  text-align: right;
+  font-family: "Outfit", sans-serif;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: rgba(42, 34, 28, 0.58);
+}
+
+.moods__stage {
+  position: absolute;
+  left: 50%;
+  top: 54%;
+  width: min(300px, 72vw);
+  height: min(540px, 66vh);
+  transform: translate(-50%, -50%);
+  perspective: 1200px;
+  z-index: 2;
+}
+
+.moods__invite {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 18px;
+  background: #ddd4c6;
+  box-shadow: 0 26px 64px rgba(42, 34, 28, 0.18);
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.moods__face {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  transition: opacity 180ms ease;
+}
+
+.moods__meta {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 1.25rem;
+  z-index: 3;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0 clamp(1.25rem, 4.5vw, 3rem);
+  font-family: "Outfit", sans-serif;
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(42, 34, 28, 0.7);
+}
+
+.moods__caption {
+  margin: 0;
+  text-align: right;
+}
+
+.moods__counter {
+  margin: 0;
+}
+
+.moods--static {
+  height: auto;
+  min-height: 100svh;
+}
+
+.moods--static .moods__pin {
+  position: relative;
+  padding: 5rem 1rem 3rem;
+}
+
+.moods--static .moods__stage {
+  position: relative;
+  left: auto;
+  top: auto;
+  transform: none;
+  margin: 2rem auto 0;
+}
+
+@media (max-width: 800px) {
+  .moods {
+    height: 260vh;
+  }
+
+  .moods__aside {
+    display: none;
+  }
+
+  .moods__stage {
+    width: min(255px, 76vw);
+    height: min(470px, 58vh);
+    top: 56%;
+  }
+}

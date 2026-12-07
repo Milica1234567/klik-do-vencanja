@@ -1,0 +1,107 @@
+.manifest {
+  position: relative;
+  padding: clamp(4.5rem, 10vw, 8rem) 0;
+  background:
+    radial-gradient(ellipse 70% 50% at 100% 0%, rgba(255, 92, 57, 0.08), transparent 55%),
+    var(--sig-ink);
+  border-top: 1px solid var(--sig-line);
+}
+
+.manifest__inner {
+  width: min(100% - 2 * var(--sig-pad), var(--sig-max));
+  margin: 0 auto;
+  display: grid;
+  gap: clamp(2.5rem, 5vw, 4rem);
+}
+
+.manifest__head h2 {
+  margin: 0.85rem 0 0;
+  max-width: 14ch;
+  font-size: clamp(2.4rem, 6vw, 4.4rem);
+}
+
+.manifest__head em {
+  font-family: var(--sig-font-serif);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--sig-coral);
+}
+
+.manifest__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0;
+  border-top: 1px solid var(--sig-line);
+}
+
+.manifest__row {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  gap: 1rem 1.5rem;
+  padding: 1.6rem 0;
+  border-bottom: 1px solid var(--sig-line);
+}
+
+.manifest__num {
+  font-family: var(--sig-font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  color: var(--sig-coral);
+  padding-top: 0.35rem;
+}
+
+.manifest__copy h3 {
+  margin: 0 0 0.55rem;
+  font-size: clamp(1.45rem, 3vw, 2rem);
+  letter-spacing: -0.03em;
+}
+
+.manifest__copy p {
+  margin: 0;
+  max-width: 42rem;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--sig-bone-dim);
+}
+
+.manifest__figure {
+  margin: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  gap: 1.5rem;
+  align-items: end;
+}
+
+.manifest__figure img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  filter: saturate(0.85);
+}
+
+.manifest__figure figcaption {
+  font-family: var(--sig-font-serif);
+  font-size: clamp(1.35rem, 2.8vw, 2rem);
+  line-height: 1.3;
+  color: var(--sig-bone);
+  padding-bottom: 0.4rem;
+}
+
+.manifest__figure figcaption span {
+  display: block;
+  color: var(--sig-mute);
+  font-size: 0.85em;
+  margin-top: 0.35rem;
+}
+
+@media (max-width: 760px) {
+  .manifest__row {
+    grid-template-columns: 3rem 1fr;
+  }
+
+  .manifest__figure {
+    grid-template-columns: 1fr;
+  }
+}

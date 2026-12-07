@@ -1,0 +1,141 @@
+/* ─────────────────────────────────────────────────────────────
+   PEARL — Editorial visual system for Klik do venčanja
+   Pearl white, warm beige, espresso-brown ink, luminous depth
+   ───────────────────────────────────────────────────────────── */
+
+:root {
+  --pearl-bg: #faf8f4;
+  --pearl-surface: #fdfbf7;
+  --pearl-beige: #efe9df;
+  --pearl-beige-deep: #e4dacb;
+  --pearl-sand: #d4c6b2;
+
+  --pearl-ink: #2b211a;
+  --pearl-ink-soft: #5c4c40;
+  --pearl-ink-muted: #847366;
+
+  --pearl-accent: #7a563e;
+  --pearl-accent-deep: #5e3f2b;
+  --pearl-line: rgba(43, 33, 26, 0.11);
+  --pearl-line-strong: rgba(43, 33, 26, 0.22);
+
+  --pearl-shadow-sm: 0 8px 24px rgba(43, 33, 26, 0.06);
+  --pearl-shadow-md: 0 22px 54px rgba(43, 33, 26, 0.09);
+  --pearl-shadow-lg: 0 36px 90px rgba(43, 33, 26, 0.14);
+
+  --pearl-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --pearl-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+  --pearl-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --pearl-pad: clamp(1.25rem, 4.5vw, 4rem);
+  --pearl-max: 1260px;
+  --pearl-nav-h: 4.5rem;
+
+  /* Compatibility aliases for inner pages */
+  --color-bg: var(--pearl-bg);
+  --color-text: var(--pearl-ink);
+  --font-display: var(--pearl-serif);
+  --font-body: var(--pearl-sans);
+  --font-script: var(--pearl-serif);
+}
+
+html {
+  background: var(--pearl-bg);
+  color-scheme: light;
+}
+
+body {
+  background-color: var(--pearl-bg);
+  color: var(--pearl-ink);
+  font-family: var(--pearl-sans);
+  font-weight: 400;
+  line-height: 1.6;
+  letter-spacing: -0.005em;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--pearl-serif);
+  font-weight: 500;
+  color: var(--pearl-ink);
+  letter-spacing: -0.02em;
+  line-height: 0.98;
+}
+
+::selection {
+  background: var(--pearl-beige-deep);
+  color: var(--pearl-ink);
+}
+
+.pearl-eyebrow {
+  margin: 0;
+  font-family: var(--pearl-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--pearl-accent);
+}
+
+.pearl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  min-height: 3.15rem;
+  padding: 0.75rem 1.7rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-family: var(--pearl-sans);
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform 0.4s var(--pearl-ease),
+    background-color 0.35s var(--pearl-ease),
+    color 0.35s var(--pearl-ease),
+    border-color 0.35s var(--pearl-ease),
+    box-shadow 0.4s var(--pearl-ease);
+}
+
+.pearl-btn:hover {
+  transform: translateY(-2px);
+}
+
+.pearl-btn--primary {
+  background-color: var(--pearl-ink);
+  color: var(--pearl-surface);
+  box-shadow: 0 12px 28px rgba(43, 33, 26, 0.14);
+}
+
+.pearl-btn--primary:hover,
+.pearl-btn--primary:focus-visible {
+  background-color: var(--pearl-accent-deep);
+  color: var(--pearl-surface);
+  box-shadow: 0 16px 36px rgba(43, 33, 26, 0.2);
+}
+
+.pearl-btn--outline {
+  background-color: transparent;
+  color: var(--pearl-ink);
+  border-color: var(--pearl-line-strong);
+}
+
+.pearl-btn--outline:hover,
+.pearl-btn--outline:focus-visible {
+  border-color: var(--pearl-ink);
+  background-color: rgba(43, 33, 26, 0.04);
+}
+
+.pearl-btn:focus-visible {
+  outline: 2px solid var(--pearl-accent);
+  outline-offset: 3px;
+}
+
+.route-wash {
+  background: var(--pearl-bg);
+}

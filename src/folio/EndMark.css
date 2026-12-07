@@ -1,0 +1,55 @@
+.endmark {
+  border-top: 1px solid var(--folio-line);
+  background: var(--folio-paper);
+  padding: 3rem var(--folio-pad) 2.5rem;
+}
+
+.endmark__inner {
+  width: min(100%, var(--folio-max));
+  margin: 0 auto;
+  display: grid;
+  gap: 1.1rem;
+}
+
+.endmark__brand {
+  margin: 0;
+  font-family: var(--folio-display);
+  font-size: clamp(1.6rem, 3vw, 2.1rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+
+.endmark__tag {
+  margin: 0;
+  font-family: var(--folio-soft);
+  font-style: italic;
+  color: var(--folio-mute);
+}
+
+.endmark nav,
+.endmark ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.endmark a {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--folio-mute);
+  text-decoration: none;
+}
+
+.endmark a:hover,
+.endmark a:focus-visible {
+  color: var(--folio-ember);
+}
+
+.endmark__copy {
+  margin: 0.4rem 0 0;
+  font-size: 0.8rem;
+  color: var(--folio-mute);
+}

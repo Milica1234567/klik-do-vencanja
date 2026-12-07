@@ -1,0 +1,55 @@
+.gallery {
+  background: var(--folio-mint);
+  padding-top: clamp(3.5rem, 7vw, 5.5rem);
+}
+
+.gallery__band {
+  width: min(100% - 2 * var(--folio-pad), var(--folio-max));
+  margin: 0 auto 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+}
+
+.gallery__intro h2 {
+  margin: 0.65rem 0 0;
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+  max-width: 12ch;
+}
+
+.gallery__intro em {
+  font-family: var(--folio-soft);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--folio-ember);
+}
+
+.gallery__lede {
+  margin: 0.85rem 0 0;
+  max-width: 28rem;
+  color: var(--folio-mute);
+  line-height: 1.55;
+}
+
+.gallery__catalog {
+  font-family: var(--folio-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--folio-ink);
+  text-decoration: none;
+  border-bottom: 2px solid var(--folio-ember);
+  padding-bottom: 0.15rem;
+  transition: color 0.25s ease;
+}
+
+.gallery__catalog:hover,
+.gallery__catalog:focus-visible {
+  color: var(--folio-ember);
+}
+
+.gallery .invitation-showcase {
+  background-color: transparent;
+}

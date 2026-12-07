@@ -1,9 +1,11 @@
 .invitation-6-route .invitation6-shell {
+  box-sizing: border-box;
   min-height: 100dvh;
   min-height: 100svh;
   width: 100%;
   max-width: 100%;
-  overflow-x: clip;
+  margin-inline: auto;
+  overflow-x: hidden;
   background: var(--inv-bg, #f7f1e6);
   color: var(--inv-ink, #2e2a28);
   /* Safe areas for notched phones */
@@ -14,10 +16,18 @@
 }
 
 .invitation-6-route .invitation6-shell__canvas {
+  box-sizing: border-box;
   width: 100%;
   max-width: 100%;
-  margin-inline: 0;
+  margin-inline: auto;
   /* Keep vertical overflow visible so torn edges can overlap sections */
-  overflow-x: clip;
+  overflow-x: hidden;
   overflow-y: visible;
+}
+
+@media (max-width: 47.99rem) {
+  .invitation-6-route .invitation6-shell {
+    padding-left: 0;
+    padding-right: 0;
+  }
 }

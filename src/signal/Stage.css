@@ -1,0 +1,133 @@
+.stage {
+  position: relative;
+  padding: clamp(4rem, 9vw, 7.5rem) 0;
+  background: var(--sig-ink-soft);
+  border-top: 1px solid var(--sig-line);
+}
+
+.stage__inner {
+  width: min(100% - 2 * var(--sig-pad), var(--sig-max));
+  margin: 0 auto;
+}
+
+.stage__head {
+  max-width: 36rem;
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+.stage__head h2 {
+  margin: 0.8rem 0 1rem;
+  font-size: clamp(2.3rem, 5.5vw, 4rem);
+}
+
+.stage__head em {
+  font-family: var(--sig-font-serif);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--sig-coral);
+}
+
+.stage__lede {
+  max-width: 34rem;
+}
+
+.stage__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 380px);
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: start;
+}
+
+.stage__rail {
+  display: grid;
+  gap: 1.75rem;
+  padding-top: 0.5rem;
+}
+
+.stage__chapter {
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--sig-line);
+}
+
+.stage__index {
+  display: block;
+  font-family: var(--sig-font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  color: var(--sig-coral);
+  margin-bottom: 0.55rem;
+}
+
+.stage__chapter h3 {
+  margin: 0 0 0.45rem;
+  font-size: 1.35rem;
+}
+
+.stage__chapter p {
+  margin: 0;
+  color: var(--sig-bone-dim);
+  line-height: 1.6;
+  max-width: 34rem;
+}
+
+.stage__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  padding-top: 0.5rem;
+}
+
+.stage__device {
+  position: sticky;
+  top: calc(var(--sig-nav-h) + 1rem);
+}
+
+.stage__phone {
+  border-radius: 2rem;
+  padding: 0.55rem;
+  background: linear-gradient(160deg, #2a2e38, #0c0d10 55%);
+  box-shadow:
+    0 40px 90px rgba(0, 0, 0, 0.55),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+.stage__bezel {
+  position: relative;
+  border-radius: 1.55rem;
+  overflow: hidden;
+  background: #000;
+  aspect-ratio: 9 / 17.5;
+}
+
+.stage__live {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #111;
+}
+
+.stage__caption {
+  margin: 0.9rem 0 0;
+  text-align: center;
+  font-family: var(--sig-font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--sig-mute);
+}
+
+@media (max-width: 900px) {
+  .stage__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stage__device {
+    position: relative;
+    top: auto;
+    max-width: 320px;
+    margin: 0 auto;
+    order: -1;
+  }
+}

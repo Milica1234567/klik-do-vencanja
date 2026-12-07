@@ -1,0 +1,133 @@
+.ledger {
+  padding: clamp(4rem, 9vw, 7.5rem) 0;
+  background: var(--sig-ink);
+  border-top: 1px solid var(--sig-line);
+}
+
+.ledger__inner {
+  width: min(100% - 2 * var(--sig-pad), var(--sig-max));
+  margin: 0 auto;
+}
+
+.ledger__head {
+  max-width: 36rem;
+  margin-bottom: clamp(2.5rem, 5vw, 3.5rem);
+}
+
+.ledger__head h2 {
+  margin: 0.75rem 0 1rem;
+  font-size: clamp(2.2rem, 5.2vw, 3.8rem);
+}
+
+.ledger__head em {
+  font-family: var(--sig-font-serif);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--sig-coral);
+}
+
+.ledger__table {
+  display: grid;
+  gap: 0;
+  border-top: 1px solid var(--sig-line);
+}
+
+.ledger__row {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.2fr) auto;
+  gap: 1.5rem 2rem;
+  align-items: start;
+  padding: 1.75rem 0;
+  border-bottom: 1px solid var(--sig-line);
+}
+
+.ledger__row--featured {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 92, 57, 0.08),
+    transparent 55%
+  );
+  margin: 0 calc(-1 * var(--sig-pad));
+  padding-left: var(--sig-pad);
+  padding-right: var(--sig-pad);
+  border-color: rgba(255, 92, 57, 0.28);
+}
+
+.ledger__badge {
+  display: inline-block;
+  margin-bottom: 0.55rem;
+  font-family: var(--sig-font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--sig-coral);
+}
+
+.ledger__identity h3 {
+  margin: 0;
+  font-size: 1.55rem;
+}
+
+.ledger__price {
+  margin: 0.45rem 0 0.55rem;
+  font-family: var(--sig-font-serif);
+  font-size: 1.55rem;
+  font-style: italic;
+  color: var(--sig-bone);
+}
+
+.ledger__blurb {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--sig-mute);
+  max-width: 22rem;
+}
+
+.ledger__features {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.45rem 1.25rem;
+}
+
+.ledger__features li {
+  position: relative;
+  padding-left: 0.9rem;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: var(--sig-bone-dim);
+}
+
+.ledger__features li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 0.35rem;
+  height: 0.35rem;
+  border-radius: 50%;
+  background: var(--sig-coral);
+}
+
+.ledger__cta {
+  align-self: center;
+  white-space: nowrap;
+}
+
+@media (max-width: 960px) {
+  .ledger__row {
+    grid-template-columns: 1fr;
+    gap: 1.1rem;
+  }
+
+  .ledger__features {
+    grid-template-columns: 1fr;
+  }
+
+  .ledger__cta {
+    justify-self: start;
+  }
+}

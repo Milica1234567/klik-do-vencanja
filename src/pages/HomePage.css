@@ -1,0 +1,5 @@
+.pearl-home {
+  background: var(--pearl-bg);
+  color: var(--pearl-ink);
+  min-height: 100vh;
+}

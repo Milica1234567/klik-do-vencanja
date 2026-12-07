@@ -1,0 +1,417 @@
+.phone-mock {
+  width: min(100%, 318px);
+  margin: 0 auto;
+  will-change: transform;
+  transform-style: preserve-3d;
+}
+
+.phone-mock__chassis {
+  position: relative;
+  padding: 0.62rem;
+  border-radius: 2.85rem;
+  background: linear-gradient(155deg, #d7cbb8 0%, #b7a58e 48%, #8f7c66 100%);
+  box-shadow:
+    0 34px 74px rgba(43, 33, 26, 0.18),
+    0 12px 26px rgba(43, 33, 26, 0.09),
+    inset 0 1px 1px rgba(255, 255, 255, 0.65);
+}
+
+.phone-mock__island {
+  position: absolute;
+  top: 1.05rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4.9rem;
+  height: 1.05rem;
+  border-radius: 999px;
+  background: #221a15;
+  z-index: 12;
+  pointer-events: none;
+}
+
+.phone-mock__screen {
+  position: relative;
+  aspect-ratio: 9 / 19;
+  border-radius: 2.3rem;
+  overflow: hidden;
+  background: var(--pearl-surface);
+  box-shadow: inset 0 0 0 1px rgba(43, 33, 26, 0.08);
+}
+
+.phone-mock__status {
+  position: absolute;
+  inset: 0.52rem 1.2rem auto;
+  z-index: 11;
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: rgba(43, 33, 26, 0.58);
+  pointer-events: none;
+}
+
+.phone-screen {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: translateY(14px) scale(0.985);
+  pointer-events: none;
+  transition:
+    opacity 0.55s var(--pearl-ease),
+    transform 0.65s var(--pearl-ease);
+}
+
+.phone-screen.is-active {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+  z-index: 5;
+}
+
+/* Screen 0: Cover */
+.phone-screen--cover {
+  display: grid;
+  align-items: end;
+}
+
+.phone-screen__poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.phone-screen__cover-veil {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(250, 248, 244, 0.12) 0%,
+    rgba(250, 248, 244, 0.05) 45%,
+    rgba(250, 248, 244, 0.88) 76%,
+    rgba(250, 248, 244, 0.98) 100%
+  );
+}
+
+.phone-screen__cover-copy {
+  position: relative;
+  z-index: 2;
+  padding: 1.5rem 1.25rem 1.65rem;
+  text-align: center;
+}
+
+.phone-screen__tag {
+  display: inline-block;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--pearl-accent);
+}
+
+.phone-screen__names {
+  margin: 0.35rem 0 0;
+  font-family: var(--pearl-serif);
+  font-size: 2rem;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--pearl-ink);
+}
+
+.phone-screen__place {
+  margin: 0.35rem 0 0.9rem;
+  font-size: 0.72rem;
+  color: var(--pearl-ink-soft);
+}
+
+.phone-screen__open {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem 1.15rem;
+  border-radius: 999px;
+  background: var(--pearl-ink);
+  color: var(--pearl-surface);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  transition: background-color 0.25s ease;
+}
+
+.phone-screen__open:hover {
+  background: var(--pearl-accent-deep);
+}
+
+/* Shared interior screens */
+.phone-screen--details,
+.phone-screen--location,
+.phone-screen--rsvp {
+  padding: 2.6rem 1.2rem 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  background: linear-gradient(180deg, #fdfbf7 0%, #f5efe6 100%);
+}
+
+.phone-screen__header {
+  text-align: center;
+}
+
+.phone-screen__eyebrow {
+  display: block;
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--pearl-accent);
+}
+
+.phone-screen__header h3 {
+  margin: 0.3rem 0 0;
+  font-family: var(--pearl-serif);
+  font-size: 1.65rem;
+  font-weight: 500;
+  color: var(--pearl-ink);
+}
+
+/* Screen 1: Details */
+.phone-screen__thumb {
+  height: 7.4rem;
+  border-radius: 1rem;
+  overflow: hidden;
+  border: 1px solid var(--pearl-line);
+}
+
+.phone-screen__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+}
+
+.phone-screen__timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.65rem;
+}
+
+.phone-screen__timeline li {
+  display: grid;
+  grid-template-columns: 2.9rem 1fr;
+  gap: 0.65rem;
+  align-items: start;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid var(--pearl-line);
+}
+
+.phone-screen__timeline li:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.phone-screen__timeline span {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--pearl-accent);
+  padding-top: 0.1rem;
+}
+
+.phone-screen__timeline strong {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--pearl-ink);
+}
+
+.phone-screen__timeline p {
+  margin: 0.12rem 0 0;
+  font-size: 0.7rem;
+  color: var(--pearl-ink-muted);
+}
+
+.phone-screen__pill-note {
+  margin-top: auto;
+  padding: 0.55rem 0.75rem;
+  border-radius: 0.75rem;
+  background: rgba(239, 233, 223, 0.85);
+  font-size: 0.68rem;
+  text-align: center;
+  color: var(--pearl-ink-soft);
+}
+
+/* Screen 2: Location */
+.phone-screen__map {
+  position: relative;
+  border-radius: 1.15rem;
+  overflow: hidden;
+  border: 1px solid var(--pearl-line);
+}
+
+.phone-screen__map svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.phone-screen__map-badge {
+  position: absolute;
+  left: 0.65rem;
+  bottom: 0.65rem;
+  padding: 0.3rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(253, 251, 247, 0.94);
+  font-size: 0.64rem;
+  font-weight: 600;
+  color: var(--pearl-ink);
+  box-shadow: 0 4px 12px rgba(43, 33, 26, 0.08);
+}
+
+.phone-screen__address {
+  text-align: center;
+  padding: 0.25rem 0.35rem;
+}
+
+.phone-screen__address strong {
+  display: block;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--pearl-ink);
+}
+
+.phone-screen__address p {
+  margin: 0.3rem 0 0;
+  font-size: 0.72rem;
+  color: var(--pearl-ink-muted);
+}
+
+.phone-screen__map-actions {
+  margin-top: auto;
+  display: grid;
+  gap: 0.55rem;
+  text-align: center;
+}
+
+.phone-screen__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.68rem 1rem;
+  border-radius: 999px;
+  background: var(--pearl-ink);
+  color: var(--pearl-surface);
+  font-size: 0.74rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.phone-screen__meta {
+  font-size: 0.68rem;
+  color: var(--pearl-ink-muted);
+}
+
+/* Screen 3: RSVP */
+.phone-screen__rsvp-sub {
+  margin: -0.25rem 0 0;
+  text-align: center;
+  font-size: 0.74rem;
+  color: var(--pearl-ink-soft);
+}
+
+.phone-screen__rsvp-toggle {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.45rem;
+  padding: 0.3rem;
+  border-radius: 999px;
+  background: var(--pearl-beige);
+}
+
+.phone-screen__rsvp-toggle button {
+  padding: 0.55rem 0.5rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: var(--pearl-ink-soft);
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.phone-screen__rsvp-toggle button.is-selected {
+  background: var(--pearl-surface);
+  color: var(--pearl-ink);
+  box-shadow: 0 4px 12px rgba(43, 33, 26, 0.08);
+}
+
+.phone-screen__rsvp-guests {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.7rem 0.9rem;
+  border-radius: 1rem;
+  background: rgba(255, 255, 255, 0.75);
+  border: 1px solid var(--pearl-line);
+  font-size: 0.76rem;
+  color: var(--pearl-ink-soft);
+}
+
+.phone-screen__stepper {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.phone-screen__stepper button {
+  width: 1.7rem;
+  height: 1.7rem;
+  border: 1px solid var(--pearl-line-strong);
+  border-radius: 50%;
+  background: var(--pearl-surface);
+  color: var(--pearl-ink);
+  cursor: pointer;
+  line-height: 1;
+}
+
+.phone-screen__stepper strong {
+  min-width: 1rem;
+  text-align: center;
+  color: var(--pearl-ink);
+}
+
+.phone-screen__rsvp-submit {
+  margin-top: 0.2rem;
+  width: 100%;
+  padding: 0.72rem 1rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--pearl-ink);
+  color: var(--pearl-surface);
+  font-size: 0.76rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.25s ease;
+}
+
+.phone-screen__rsvp-submit:hover {
+  background: var(--pearl-accent-deep);
+}
+
+.phone-screen__rsvp-foot {
+  margin: auto 0 0;
+  text-align: center;
+  font-size: 0.68rem;
+  color: var(--pearl-ink-muted);
+}
+
+@media (max-width: 960px) {
+  .phone-mock {
+    width: min(100%, 290px);
+  }
+}

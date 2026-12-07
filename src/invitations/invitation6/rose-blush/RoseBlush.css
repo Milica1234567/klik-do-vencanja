@@ -1,25 +1,31 @@
 @import url("https://fonts.googleapis.com/css2?family=Great+Vibes&family=Allura&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500;1,700&family=Montserrat:wght@300;400;500;600&family=Playfair+Display:wght@700&display=swap");
 
 .invitation-6-route .invitation6-rose-blush {
-  --inv6-qb-page: #f6e9ea;
+  --inv6-qb-page: #f7ebee;
   --inv6-qb-white: #fffcfb;
-  --inv6-qb-rose: #c45c63;
-  --inv6-qb-rose-deep: #b24c54;
+  --inv6-qb-rose: #8f243c;
+  --inv6-qb-rose-deep: #6e1830;
   --inv6-qb-gold: #c4a15a;
-  --inv6-qb-ink: #3a3332;
-  --inv6-qb-ink-soft: #6c6362;
-  --inv6-qb-border-pink: #e4b4b6;
+  --inv6-qb-ink: #3a2a2e;
+  --inv6-qb-ink-soft: #6a5558;
+  --inv6-qb-border-pink: #e7c4cb;
   --inv6-qb-font-script: "Great Vibes", "Allura", cursive;
   --inv6-qb-font-gold: "Allura", "Great Vibes", cursive;
   --inv6-qb-font-display: "Playfair Display", "Cormorant Garamond", serif;
   --inv6-qb-font-serif: "Cormorant Garamond", Georgia, serif;
   --inv6-qb-font-sans: "Montserrat", system-ui, sans-serif;
-  --inv6-qb-card-width: min(100% - 1.35rem, 28.5rem);
+  --inv6-qb-card-width: min(100%, 28.5rem);
 
   --inv-bg: var(--inv6-qb-page);
   --inv-ink: var(--inv6-qb-ink);
 
+  box-sizing: border-box;
   min-height: 100dvh;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding-inline: 0;
+  overflow-x: hidden;
   font-family: var(--inv6-qb-font-serif);
   color: var(--inv6-qb-ink);
   background:
@@ -29,11 +35,17 @@
 }
 
 .invitation-6-route .inv6-qb-page {
+  box-sizing: border-box;
   display: flex;
   flex-direction: column;
   align-items: center;
+  width: 100%;
+  max-width: 100%;
+  margin-inline: auto;
   padding-block: 1.1rem calc(1.6rem + env(safe-area-inset-bottom, 0));
+  padding-inline: 0;
   gap: 1.15rem;
+  overflow-x: hidden;
 }
 
 /* ——— Date intro opener ——— */
@@ -152,7 +164,7 @@
     align-items: center;
     justify-content: center;
     width: min(100%, 22rem);
-    max-width: calc(100vw - 2rem);
+    max-width: calc(100% - 2rem);
     height: auto;
     min-height: 0;
     box-sizing: border-box;
@@ -165,7 +177,7 @@
 
   .invitation-6-route .inv6-qb-intro__grid--mobile {
     width: min(100%, 22rem);
-    max-width: calc(100vw - 2rem);
+    max-width: calc(100% - 2rem);
     gap: 0.3em;
     row-gap: 0.3em;
     padding: 0.75rem 0.85rem;
@@ -186,9 +198,9 @@
   }
 
   .invitation-6-route .inv6-qb-intro__num,
-.invitation-6-route .inv6-qb-intro__num--0,
-.invitation-6-route .inv6-qb-intro__num--1,
-.invitation-6-route .inv6-qb-intro__num--2 {
+  .invitation-6-route .inv6-qb-intro__num--0,
+  .invitation-6-route .inv6-qb-intro__num--1,
+  .invitation-6-route .inv6-qb-intro__num--2 {
     grid-area: unset;
     justify-self: unset;
     font-size: 1em;
@@ -252,11 +264,15 @@
 }
 
 .invitation-6-route .inv6-qb-section {
+  box-sizing: border-box;
   width: 100%;
+  max-width: min(100%, 36rem);
+  margin-inline: auto;
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding-inline: 1.1rem;
+  justify-content: flex-start;
+  padding-inline: clamp(0.85rem, 4vw, 1.25rem);
   overflow: visible;
 }
 
@@ -266,18 +282,21 @@
 
 .invitation-6-route .inv6-qb-card {
   position: relative;
+  box-sizing: border-box;
   width: var(--inv6-qb-card-width);
+  max-width: 100%;
+  margin-inline: auto;
   background: var(--inv6-qb-white);
   border-radius: 18px;
   text-align: center;
-  box-shadow: 0 14px 32px rgba(154, 92, 96, 0.12);
+  box-shadow: 0 14px 32px rgba(110, 24, 48, 0.12);
   overflow: visible;
 }
 
 .invitation-6-route .inv6-qb-card--hero,
 .invitation-6-route .inv6-qb-card--detail {
   outline: 1px solid var(--inv6-qb-gold);
-  outline-offset: 5px;
+  outline-offset: clamp(2px, 1.2vw, 5px);
   border: 1px solid var(--inv6-qb-border-pink);
 }
 
@@ -300,7 +319,6 @@
   overflow: visible;
 }
 
-.invitation-6-route .inv6-qb-card--hero,
 .invitation-6-route .inv6-qb-card--quote {
   animation:
     inv6-qb-card-in 1.05s cubic-bezier(0.22, 1, 0.36, 1) both,
@@ -318,7 +336,6 @@
   animation: inv6-qb-icon-float 6.4s ease-in-out 1.25s infinite;
 }
 
-.invitation-6-route .inv6-qb-card--hero::after,
 .invitation-6-route .inv6-qb-card--detail::after,
 .invitation-6-route .inv6-qb-card--quote::after {
   content: "";
@@ -556,14 +573,18 @@
 
 .invitation-6-route .inv6-qb-hero {
   position: relative;
+  box-sizing: border-box;
   width: var(--inv6-qb-card-width);
-  padding: 1.7rem 0.85rem 1.5rem;
+  max-width: 100%;
+  margin-inline: auto;
+  padding: 1.7rem 0 1.5rem;
 }
 
 .invitation-6-route .inv6-qb-hero .inv6-qb-card--hero {
   position: relative;
   z-index: 1;
   width: 100%;
+  margin-inline: auto;
 }
 
 .invitation-6-route .inv6-qb-card__ornaments {
@@ -608,7 +629,7 @@
   position: relative;
   width: 14.5rem;
   height: 26.5rem;
-  margin-left: 1.2rem;
+  margin-inline: auto;
 }
 
 .invitation-6-route .inv6-qb-polaroid {
@@ -616,7 +637,7 @@
   width: 8.4rem;
   padding: 0.45rem 0.45rem 1.25rem;
   background: #fff;
-  box-shadow: 0 10px 22px rgba(92, 60, 62, 0.16);
+  box-shadow: 0 10px 22px rgba(110, 24, 48, 0.16);
 }
 
 .invitation-6-route .inv6-qb-polaroid img {
@@ -710,7 +731,10 @@
 
 /* Countdown */
 .invitation-6-route .inv6-qb-countdown {
+  box-sizing: border-box;
   width: var(--inv6-qb-card-width);
+  max-width: 100%;
+  margin-inline: auto;
   text-align: center;
 }
 
@@ -762,24 +786,33 @@
 
 /* Day timeline — Serbian inspo structure */
 .invitation-6-route .inv6-qb-day {
-  width: min(100%, 34rem);
+  box-sizing: border-box;
+  width: min(100%, var(--inv6-qb-card-width));
+  max-width: 100%;
+  min-width: 0;
+  margin-inline: auto;
   text-align: center;
 }
 
 .invitation-6-route .inv6-qb-day__grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  column-gap: 0.85rem;
-  row-gap: 1.35rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(0.35rem, 2.2vw, 0.85rem);
+  row-gap: clamp(0.95rem, 3.5vw, 1.35rem);
   align-items: stretch;
+  width: 100%;
 }
 
 .invitation-6-route .inv6-qb-day__block {
+  box-sizing: border-box;
   display: flex;
   flex-direction: column;
   align-items: center;
+  min-width: 0;
+  width: 100%;
   height: 100%;
   padding-block: 0.35rem 0.15rem;
+  padding-inline: 0.1rem;
 }
 
 .invitation-6-route .inv6-qb-day__block--kraj {
@@ -787,88 +820,98 @@
 }
 
 .invitation-6-route .inv6-qb-day__art {
-  width: 9.6rem;
-  height: 9.6rem;
-  max-width: 9.6rem;
+  width: clamp(4.6rem, 28vw, 9.6rem);
+  height: auto;
+  aspect-ratio: 1;
+  max-width: 100%;
   object-fit: contain;
   object-position: center;
-  margin-bottom: 0.65rem;
+  margin-bottom: 0.55rem;
 }
 
 .invitation-6-route .inv6-qb-day__title {
   margin: 0;
-  max-width: 15rem;
-  min-height: 3.6em;
+  width: 100%;
+  max-width: 100%;
+  min-height: 3.2em;
   font-family: var(--inv6-qb-font-serif);
-  font-size: clamp(0.68rem, 2.6vw, 0.82rem);
+  font-size: clamp(0.58rem, 2.85vw, 0.82rem);
   font-weight: 600;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  line-height: 1.45;
+  line-height: 1.4;
   color: var(--inv6-qb-rose-deep);
+  overflow-wrap: break-word;
 }
 
 .invitation-6-route .inv6-qb-day__place {
   display: inline-block;
-  min-height: 1.7rem;
-  margin: 0.55rem 0 0;
-  padding: 0.3rem 1rem;
+  box-sizing: border-box;
+  max-width: 100%;
+  min-height: 1.5rem;
+  margin: 0.45rem 0 0;
+  padding: 0.25rem 0.55rem;
   border: 1px solid var(--inv6-qb-rose);
   border-radius: 999px;
   font-family: var(--inv6-qb-font-sans);
-  font-size: 0.66rem;
-  letter-spacing: 0.04em;
+  font-size: clamp(0.52rem, 2.4vw, 0.66rem);
+  letter-spacing: 0.03em;
   color: var(--inv6-qb-rose-deep);
+  overflow-wrap: break-word;
 }
 
 .invitation-6-route .inv6-qb-day__dots {
   display: block;
   width: 100%;
-  margin: auto 0 0.55rem;
+  max-width: 7.5rem;
+  margin: auto 0 0.45rem;
   border-bottom: 1px dotted var(--inv6-qb-rose);
 }
 
 .invitation-6-route .inv6-qb-day__time {
   margin: 0;
   font-family: var(--inv6-qb-font-serif);
-  font-size: 1.38rem;
+  font-size: clamp(1rem, 4.6vw, 1.38rem);
   font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.1em;
   color: var(--inv6-qb-rose-deep);
 }
 
 .invitation-6-route .inv6-qb-day__kraj {
   margin: 0.2rem 0 0;
   font-family: var(--inv6-qb-font-serif);
-  font-size: 1.12rem;
+  font-size: clamp(0.92rem, 4vw, 1.12rem);
   font-weight: 300;
-  letter-spacing: 0.28em;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
   color: var(--inv6-qb-rose-deep);
 }
 
 /* Details */
 .invitation-6-route .inv6-qb-gold-title {
-  margin: 0 0 1.35rem;
+  margin: 0 0 1.15rem;
+  max-width: 100%;
   font-family: var(--inv6-qb-font-gold);
-  font-size: clamp(3.2rem, 12vw, 4rem);
+  font-size: clamp(2.35rem, 11vw, 4rem);
   font-weight: 400;
+  line-height: 1.05;
   color: var(--inv6-qb-gold);
   text-align: center;
 }
 
 .invitation-6-route .inv6-qb-detail-icon {
-  width: 8rem;
+  width: clamp(5.4rem, 34vw, 8rem);
+  max-width: 100%;
   height: auto;
   margin: 0.45rem auto 0.55rem;
 }
 
 .invitation-6-route .inv6-qb-detail-icon--lg {
-  width: 9.2rem;
+  width: clamp(6rem, 38vw, 9.2rem);
 }
 
 .invitation-6-route .inv6-qb-detail-icon--couple {
-  width: 10rem;
+  width: clamp(6.5rem, 42vw, 10rem);
   margin-top: 0.2rem;
 }
 
@@ -945,15 +988,18 @@
 }
 
 .invitation-6-route .inv6-qb-rsvp-form input[type="text"],
-.invitation-6-route .inv6-qb-rsvp-form input[type="number"] {
+.invitation-6-route .inv6-qb-rsvp-form select {
   display: block;
   width: 100%;
   min-height: 44px;
   margin-top: 0.3rem;
   border: 1px solid var(--inv6-qb-border-pink);
+  border-radius: 0;
+  background: #fff;
   padding: 0.45rem 0.65rem;
   font-family: var(--inv6-qb-font-serif);
   font-size: 1rem;
+  color: var(--inv6-qb-ink);
 }
 
 .invitation-6-route .inv6-qb-rsvp-form fieldset {
@@ -986,10 +1032,13 @@
 
 .invitation-6-route .inv6-qb-closing {
   position: relative;
+  box-sizing: border-box;
   display: flex;
   flex-direction: column;
   align-items: center;
   width: var(--inv6-qb-card-width);
+  max-width: 100%;
+  margin-inline: auto;
   min-height: 9.5rem;
   padding-block: 1.4rem 0.4rem;
 }
@@ -1003,7 +1052,7 @@
   font-size: clamp(5.4rem, 20vw, 7.2rem);
   font-weight: 600;
   letter-spacing: 0.08em;
-  color: rgba(196, 92, 99, 0.14);
+  color: rgba(143, 36, 60, 0.16);
   line-height: 1;
   pointer-events: none;
 }
@@ -1183,19 +1232,19 @@
   }
 
   .invitation-6-route .inv6-qb-card--hero,
-.invitation-6-route .inv6-qb-card--detail,
-.invitation-6-route .inv6-qb-card--quote,
-.invitation-6-route .inv6-qb-card--hero::after,
-.invitation-6-route .inv6-qb-card--detail::after,
-.invitation-6-route .inv6-qb-card--quote::after,
-.invitation-6-route .inv6-qb-card--detail .inv6-qb-detail-icon {
+  .invitation-6-route .inv6-qb-card--detail,
+  .invitation-6-route .inv6-qb-card--quote,
+  .invitation-6-route .inv6-qb-card--hero::after,
+  .invitation-6-route .inv6-qb-card--detail::after,
+  .invitation-6-route .inv6-qb-card--quote::after,
+  .invitation-6-route .inv6-qb-card--detail .inv6-qb-detail-icon {
     animation: none;
   }
 }
 
 @media (min-width: 768px) {
   .invitation-6-route .invitation6-rose-blush {
-    --inv6-qb-card-width: min(100% - 2.5rem, 34rem);
+    --inv6-qb-card-width: min(100%, 34rem);
   }
 
   .invitation-6-route .inv6-qb-countdown__grid {
@@ -1222,9 +1271,134 @@
 }
 
 @media (max-width: 47.99rem) {
+  .invitation-6-route .invitation6-rose-blush {
+    --inv6-qb-card-width: 100%;
+    padding-inline: 0;
+  }
+
+  .invitation-6-route .invitation6-shell.invitation6-rose-blush {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .invitation-6-route .inv6-qb-page {
+    width: 100%;
+    max-width: 100%;
+    padding-block: 0.85rem calc(1.25rem + env(safe-area-inset-bottom, 0));
+    padding-inline: 0.85rem;
+    gap: 0.95rem;
+  }
+
+  .invitation-6-route .inv6-qb-section {
+    width: 100%;
+    max-width: 100%;
+    padding-inline: 0;
+  }
+
+  .invitation-6-route .inv6-qb-card,
+  .invitation-6-route .inv6-qb-hero,
+  .invitation-6-route .inv6-qb-countdown,
+  .invitation-6-route .inv6-qb-day,
+  .invitation-6-route .inv6-qb-closing {
+    width: 100%;
+    max-width: 100%;
+    margin-inline: auto;
+  }
+
+  .invitation-6-route .inv6-qb-card--hero,
+  .invitation-6-route .inv6-qb-card--detail {
+    outline-offset: 2px;
+  }
+
+  .invitation-6-route .inv6-qb-card--hero {
+    padding: 2rem 0.95rem 1.75rem;
+  }
+
+  .invitation-6-route .inv6-qb-card--detail {
+    padding: 1.55rem 0.95rem 1.4rem;
+  }
+
+  .invitation-6-route .inv6-qb-script--card {
+    font-size: clamp(2rem, 11vw, 2.7rem);
+  }
+
+  .invitation-6-route .inv6-qb-detail-icon {
+    width: clamp(4.8rem, 36vw, 7rem);
+  }
+
+  .invitation-6-route .inv6-qb-detail-icon--lg {
+    width: clamp(5.2rem, 40vw, 7.5rem);
+  }
+
+  .invitation-6-route .inv6-qb-detail-icon--couple {
+    width: clamp(5.6rem, 44vw, 8rem);
+  }
+
+  .invitation-6-route .inv6-qb-btn {
+    width: min(100%, 16rem);
+    padding-inline: 1rem;
+  }
+
+  .invitation-6-route .inv6-qb-card-corner {
+    width: 3rem;
+  }
+
+  /* Keep ornaments inside the card so they don't blow past 320px */
+  .invitation-6-route .inv6-qb-orn--tl,
+  .invitation-6-route .inv6-qb-orn--tl-spray {
+    top: 0.15rem;
+    left: 0.15rem;
+    width: 3.2rem;
+  }
+
+  .invitation-6-route .inv6-qb-orn--tr,
+  .invitation-6-route .inv6-qb-orn--tr-corner {
+    top: 0.15rem;
+    right: 0.15rem;
+    width: 3.2rem;
+  }
+
+  .invitation-6-route .inv6-qb-orn--br,
+  .invitation-6-route .inv6-qb-orn--br-vine,
+  .invitation-6-route .inv6-qb-orn--br-spray {
+    bottom: 0.15rem;
+    right: 0.15rem;
+    width: 3.2rem;
+  }
+
+  .invitation-6-route .inv6-qb-orn--bl {
+    bottom: 0.15rem;
+    left: 0.15rem;
+    width: 2.4rem;
+  }
+
+  .invitation-6-route .inv6-qb-orn--mr {
+    display: none;
+  }
+
+  .invitation-6-route .inv6-qb-day__art {
+    width: clamp(4.4rem, 34vw, 6.4rem);
+    margin-bottom: 0.4rem;
+  }
+
+  .invitation-6-route .inv6-qb-day__title {
+    min-height: 3.8em;
+    letter-spacing: 0.045em;
+  }
+
+  .invitation-6-route .inv6-qb-day__time {
+    letter-spacing: 0.08em;
+  }
+
+  .invitation-6-route .inv6-qb-day__block--kraj .inv6-qb-day__art {
+    width: clamp(4rem, 30vw, 5.6rem);
+  }
+
   .invitation-6-route .inv6-qb-countdown {
-    width: min(100% - 1rem, var(--inv6-qb-card-width));
-    padding-inline: 0.15rem;
+    width: 100%;
+    max-width: 100%;
+    margin-inline: auto;
+    padding-inline: 0;
   }
 
   .invitation-6-route .inv6-qb-countdown__grid {
@@ -1259,7 +1433,7 @@
   }
 
   .invitation-6-route .inv6-qb-gallery,
-.invitation-6-route .inv6-qb-gallery--mobile {
+  .invitation-6-route .inv6-qb-gallery--mobile {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -1272,7 +1446,7 @@
   }
 
   .invitation-6-route .inv6-qb-polaroids,
-.invitation-6-route .inv6-qb-polaroids--mobile {
+  .invitation-6-route .inv6-qb-polaroids--mobile {
     position: relative;
     display: flex;
     flex-direction: column;
@@ -1287,13 +1461,13 @@
   }
 
   .invitation-6-route .inv6-qb-polaroids .inv6-qb-polaroid,
-.invitation-6-route .inv6-qb-polaroids .inv6-qb-polaroid--1,
-.invitation-6-route .inv6-qb-polaroids .inv6-qb-polaroid--2,
-.invitation-6-route .inv6-qb-polaroids .inv6-qb-polaroid--3,
-.invitation-6-route .inv6-qb-polaroids--mobile .inv6-qb-polaroid,
-.invitation-6-route .inv6-qb-polaroids--mobile .inv6-qb-polaroid--1,
-.invitation-6-route .inv6-qb-polaroids--mobile .inv6-qb-polaroid--2,
-.invitation-6-route .inv6-qb-polaroids--mobile .inv6-qb-polaroid--3 {
+  .invitation-6-route .inv6-qb-polaroids .inv6-qb-polaroid--1,
+  .invitation-6-route .inv6-qb-polaroids .inv6-qb-polaroid--2,
+  .invitation-6-route .inv6-qb-polaroids .inv6-qb-polaroid--3,
+  .invitation-6-route .inv6-qb-polaroids--mobile .inv6-qb-polaroid,
+  .invitation-6-route .inv6-qb-polaroids--mobile .inv6-qb-polaroid--1,
+  .invitation-6-route .inv6-qb-polaroids--mobile .inv6-qb-polaroid--2,
+  .invitation-6-route .inv6-qb-polaroids--mobile .inv6-qb-polaroid--3 {
     position: relative;
     top: auto;
     left: auto;
@@ -1306,7 +1480,7 @@
   }
 
   .invitation-6-route .inv6-qb-polaroids .inv6-qb-polaroid--1,
-.invitation-6-route .inv6-qb-polaroids--mobile .inv6-qb-polaroid--1 {
+  .invitation-6-route .inv6-qb-polaroids--mobile .inv6-qb-polaroid--1 {
     margin: 0 auto;
     rotate: -7deg;
     translate: -0.55rem 0;
@@ -1314,7 +1488,7 @@
   }
 
   .invitation-6-route .inv6-qb-polaroids .inv6-qb-polaroid--2,
-.invitation-6-route .inv6-qb-polaroids--mobile .inv6-qb-polaroid--2 {
+  .invitation-6-route .inv6-qb-polaroids--mobile .inv6-qb-polaroid--2 {
     margin: -4.25rem auto 0;
     rotate: 5deg;
     translate: 0.7rem 0;
@@ -1322,7 +1496,7 @@
   }
 
   .invitation-6-route .inv6-qb-polaroids .inv6-qb-polaroid--3,
-.invitation-6-route .inv6-qb-polaroids--mobile .inv6-qb-polaroid--3 {
+  .invitation-6-route .inv6-qb-polaroids--mobile .inv6-qb-polaroid--3 {
     margin: -4.25rem auto 0;
     rotate: -3deg;
     translate: -0.25rem 0;
@@ -1330,7 +1504,7 @@
   }
 
   .invitation-6-route .inv6-qb-polaroids .inv6-qb-polaroid img,
-.invitation-6-route .inv6-qb-polaroids--mobile .inv6-qb-polaroid img {
+  .invitation-6-route .inv6-qb-polaroids--mobile .inv6-qb-polaroid img {
     display: block;
     width: 100%;
     aspect-ratio: 3 / 4;
@@ -1342,7 +1516,7 @@
   }
 
   .invitation-6-route .inv6-qb-card--quote,
-.invitation-6-route .inv6-qb-card--quote-mobile {
+  .invitation-6-route .inv6-qb-card--quote-mobile {
     display: block;
     position: relative;
     top: auto;
@@ -1354,4 +1528,78 @@
     order: 2;
     z-index: 2;
   }
+}
+
+.invitation-6-route .inv6-qb-palette__title {
+  margin: 0;
+  color: var(--inv6-qb-rose);
+  font-family: var(--inv6-qb-font-script);
+  font-size: clamp(2.4rem, 10vw, 3rem);
+  font-weight: 400;
+  line-height: 1;
+}
+
+.invitation-6-route .inv6-qb-palette__note {
+  margin: 0.55rem 0 0;
+  color: var(--inv6-qb-ink);
+  font-family: var(--inv6-qb-font-serif);
+  font-size: 1.15rem;
+  font-style: italic;
+  line-height: 1.4;
+}
+
+.invitation-6-route .inv6-qb-palette__tones {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.45rem;
+  width: 100%;
+  margin: 1.15rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.invitation-6-route .inv6-qb-palette__tones li {
+  display: grid;
+  justify-items: center;
+  gap: 0.4rem;
+}
+
+.invitation-6-route .inv6-qb-palette__swatch {
+  width: 2.7rem;
+  height: 2.7rem;
+  border: 1px solid var(--inv6-qb-border-pink);
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px var(--inv6-qb-white), 0 0 0 4px var(--inv6-qb-gold);
+}
+
+.invitation-6-route .inv6-qb-palette__name {
+  color: var(--inv6-qb-ink-soft);
+  font-family: var(--inv6-qb-font-sans);
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.invitation-6-route .inv6-qb-save__art {
+  width: 2.6rem;
+  margin: 0 auto 0.35rem;
+}
+
+.invitation-6-route .inv6-qb-save__title {
+  margin: 0;
+  color: var(--inv6-qb-rose);
+  font-family: var(--inv6-qb-font-script);
+  font-size: clamp(2.4rem, 10vw, 3rem);
+  font-weight: 400;
+  line-height: 1;
+}
+
+.invitation-6-route .inv6-qb-save__date {
+  margin: 0.55rem 0 1rem;
+  color: var(--inv6-qb-ink);
+  font-family: var(--inv6-qb-font-serif);
+  font-size: 1.15rem;
+  font-style: italic;
+  line-height: 1.2;
 }

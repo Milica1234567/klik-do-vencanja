@@ -25,3 +25,5 @@ server/data/
 *.njsproj
 *.sln
 *.sw?
+
+_checkpoints/

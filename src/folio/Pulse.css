@@ -1,0 +1,77 @@
+.pulse {
+  position: relative;
+  min-height: 72svh;
+  display: grid;
+  align-content: center;
+  gap: 1.5rem;
+  padding: clamp(4rem, 9vw, 7rem) var(--folio-pad);
+  background:
+    linear-gradient(135deg, #ffd7b0 0%, #ffc089 48%, #ffd9b8 100%);
+  color: var(--folio-ink);
+}
+
+.pulse__kicker {
+  color: var(--folio-ember-deep);
+}
+
+.pulse__title {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.55rem;
+  max-width: 16ch;
+  font-size: clamp(2.8rem, 9vw, 6.2rem);
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: -0.055em;
+  overflow: hidden;
+}
+
+.pulse__word {
+  display: inline-flex;
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  text-align: left;
+}
+
+.pulse__word span {
+  display: inline-block;
+  transition: transform 0.45s var(--folio-ease), color 0.35s ease;
+}
+
+.pulse__word.is-soft {
+  color: rgba(28, 23, 18, 0.42);
+  font-family: var(--folio-soft);
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: -0.03em;
+}
+
+.pulse__word.is-hard {
+  color: var(--folio-ink);
+}
+
+.pulse__word.is-on span,
+.pulse__word:focus-visible span {
+  color: var(--folio-ember);
+  transform: translateY(-4%);
+}
+
+.pulse__note {
+  margin: 0.5rem 0 0;
+  max-width: 28rem;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: var(--folio-mute);
+}
+
+@media (max-width: 640px) {
+  .pulse {
+    min-height: auto;
+  }
+}
