@@ -18,9 +18,11 @@ body.onhero .nav {
 }
 
 .nav__logo {
-  font-family: var(--serif);
-  font-style: italic;
-  font-size: 1.3rem;
+  font-family: var(--sans);
+  font-style: normal;
+  font-weight: 400;
+  font-size: 1.15rem;
+  letter-spacing: 0.02em;
   text-decoration: none;
 }
 
