@@ -1,14 +1,24 @@
 <!doctype html>
-<html lang="sr">
+<html lang="sr-Latn">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Klik do venčanja</title>
     <script>
-      // GitHub Pages serves this file for unknown paths. Send every one of
-      // them through the root document, which then locks the address to /uspomene.
-      (function (location) {
-        location.replace(location.protocol + "//" + location.host + "/?/uspomene");
+      // GitHub Pages: unknown paths hit 404.html. Encode the real URL into
+      // ?/path so index.html can restore it for the React router (SPA).
+      (function (l) {
+        var path = l.pathname.slice(1);
+        var search = l.search.slice(1).replace(/&/g, "~and~");
+        l.replace(
+          l.protocol +
+            "//" +
+            l.host +
+            "/?/" +
+            path +
+            (search ? "&" + search : "") +
+            l.hash,
+        );
       })(window.location);
     </script>
   </head>

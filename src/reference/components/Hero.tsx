@@ -33,7 +33,10 @@ function Hero() {
       document.body.classList.toggle("onhero", window.scrollY < window.innerHeight * 0.85);
       if (reduce) return;
       l1.style.transform = `translateX(${-p * 14}vw)`;
-      l2.style.transform = `translateX(${5 + p * 16}vw)`;
+      l2.style.transform =
+        window.innerWidth > 899
+          ? `translateX(${5 + p * 16}vw)`
+          : `translateX(${p * 16}vw)`;
       l3.style.transform = `translateX(${-p * 8}vw)`;
       hc.style.opacity = String(1 - p * 1.15);
       gh.style.transform = `translateX(${-p * 38}vw)`;
@@ -100,18 +103,16 @@ function Hero() {
               </i>
             </span>
           </h1>
-          <div className="hero__lower">
-            <p className="hero__sub">
-              <span>
-                Vaša ljubav. Vaši ljudi.
-                <br />
-                Jedan link koji ih okuplja.
-              </span>
-            </p>
-            <a className="btn" href="#pozivnice">
-              Pronađite svoju pozivnicu
-            </a>
-          </div>
+          <p className="hero__sub">
+            <span>
+              Vaša ljubav. Vaši ljudi.
+              <br />
+              Jedan link koji ih okuplja.
+            </span>
+          </p>
+          <a className="btn" href="#pozivnice">
+            Pronađite svoju pozivnicu
+          </a>
         </div>
         <div className="ghost" id="gh" ref={ghRef} aria-hidden="true">
           <div className="gt">
