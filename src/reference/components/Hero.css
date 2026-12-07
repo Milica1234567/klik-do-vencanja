@@ -353,7 +353,10 @@
 
 @media (max-width: 899px) {
   .hero {
+    /* svh only — dvh grows/shrinks with iOS chrome and yanks sticky scroll */
+    height: 100svh;
     min-height: 0;
+    overflow-anchor: none;
   }
 
   .hero__c {

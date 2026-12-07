@@ -208,7 +208,10 @@
   }
 
   .catalog-phone__screen {
-    height: min(600px, 68svh);
+    /* Width-led size — avoids iOS scroll svh jitter that rescales the phone */
+    width: min(280px, 58vw);
+    height: auto;
+    max-height: none;
   }
 
   .catalog__list {
@@ -223,7 +226,7 @@
   }
 
   .catalog-phone__screen {
-    height: min(520px, 60svh);
+    width: min(250px, 56vw);
   }
 
   .catalog__list button {
@@ -243,7 +246,7 @@
   }
 
   .catalog-phone__screen {
-    height: min(400px, 54svh);
+    width: min(210px, 52vw);
   }
 
   .catalog__arrow {
@@ -270,7 +273,7 @@
   }
 
   .catalog-phone__screen {
-    height: min(320px, 70svh);
+    width: min(180px, 42vw);
   }
 }
 

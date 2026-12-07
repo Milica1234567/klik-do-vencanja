@@ -291,11 +291,13 @@
 @media (max-width: 899px) {
   /* Kraći scrub — manje "skakanja" između scena na telefonu */
   .sc {
-    height: 420vh;
+    height: 320vh;
+    overflow-anchor: none;
   }
 
   .st {
     height: 100svh;
+    overflow-anchor: none;
   }
 
   .st .ctr {

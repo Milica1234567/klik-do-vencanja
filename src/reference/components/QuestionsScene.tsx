@@ -64,15 +64,21 @@ function QuestionsScene() {
 
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let mobile = window.innerWidth < 900;
+    /* Lock layout viewport on phones — live innerHeight jumps when iOS chrome
+       shows/hides and makes scrub progress + sticky sections snap. */
+    let layoutH = window.innerHeight;
+    let layoutW = window.innerWidth;
 
     const drawSc = () => {
       const r = sc.getBoundingClientRect();
-      const u = reduce ? 1 : cl(-r.top / (r.height - window.innerHeight));
+      const viewH = mobile ? layoutH : window.innerHeight;
+      const viewW = mobile ? layoutW : window.innerWidth;
+      const u = reduce ? 1 : cl(-r.top / Math.max(1, r.height - viewH));
       const A = cl(u / 0.5);
       const B = io(cl((u - 0.5) / 0.2));
       const C = cl((u - 0.72) / 0.26);
-      const vw = window.innerWidth / 100;
-      const vh = window.innerHeight / 100;
+      const vw = viewW / 100;
+      const vh = viewH / 100;
       const k = 1;
 
       /* brojač */
@@ -159,8 +165,14 @@ function QuestionsScene() {
       hnt.style.opacity = String(1 - cl(u / 0.06));
     };
 
-    const fit = () => {
-      mobile = window.innerWidth < 900;
+    const fit = (forceLayout = false) => {
+      const nextMobile = window.innerWidth < 900;
+      const widthChanged = Math.abs(window.innerWidth - layoutW) > 2;
+      mobile = nextMobile;
+      if (!mobile || forceLayout || widthChanged) {
+        layoutW = window.innerWidth;
+        layoutH = window.innerHeight;
+      }
       drawSc();
     };
 
@@ -173,18 +185,22 @@ function QuestionsScene() {
       window.addEventListener("scroll", drawSc, { passive: true });
     }
 
-    window.addEventListener("resize", fit);
-    fit();
+    const onResize = () => fit(false);
+    const onOrientation = () => fit(true);
+    window.addEventListener("resize", onResize);
+    window.addEventListener("orientationchange", onOrientation);
+    fit(true);
 
     if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(fit);
+      document.fonts.ready.then(() => fit(true));
     }
 
     return () => {
       if (!reduce) {
         window.removeEventListener("scroll", drawSc);
       }
-      window.removeEventListener("resize", fit);
+      window.removeEventListener("resize", onResize);
+      window.removeEventListener("orientationchange", onOrientation);
     };
   }, []);
 

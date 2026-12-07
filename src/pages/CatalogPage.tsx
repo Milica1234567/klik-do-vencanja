@@ -35,17 +35,22 @@ function CatalogPage() {
     const el = screenRef.current;
     if (!el) return;
 
+    const DESIGN_W = 390;
+    const DESIGN_H = Math.round(DESIGN_W * (19.5 / 9));
     let raf = 0;
+    let lastW = 0;
+
     const update = () => {
       cancelAnimationFrame(raf);
       raf = requestAnimationFrame(() => {
         const w = el.clientWidth;
-        const h = el.clientHeight;
-        if (!w || !h) return;
-        const scale = w / 390;
+        if (!w) return;
+        // iOS URL-bar / scroll reflows jitter height; only react to real width changes.
+        if (Math.abs(w - lastW) < 1) return;
+        lastW = w;
         setPhoneScale({
-          scale,
-          height: Math.max(1, Math.round(h / scale)),
+          scale: w / DESIGN_W,
+          height: DESIGN_H,
         });
       });
     };
@@ -53,12 +58,10 @@ function CatalogPage() {
     update();
     const ro = new ResizeObserver(update);
     ro.observe(el);
-    window.addEventListener("resize", update);
     window.addEventListener("orientationchange", update);
     return () => {
       cancelAnimationFrame(raf);
       ro.disconnect();
-      window.removeEventListener("resize", update);
       window.removeEventListener("orientationchange", update);
     };
   }, [slug]);

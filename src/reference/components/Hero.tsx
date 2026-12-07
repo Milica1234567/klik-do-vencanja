@@ -27,10 +27,14 @@ function Hero() {
       hero.classList.add("on");
     }, 150);
 
+    let layoutH = window.innerHeight;
+
     const heroDraw = () => {
-      const y = Math.min(window.scrollY, window.innerHeight * 1.2);
-      const p = y / window.innerHeight;
-      document.body.classList.toggle("onhero", window.scrollY < window.innerHeight * 0.85);
+      const mobile = window.innerWidth < 900;
+      const viewH = mobile ? layoutH : window.innerHeight;
+      const y = Math.min(window.scrollY, viewH * 1.2);
+      const p = y / viewH;
+      document.body.classList.toggle("onhero", window.scrollY < viewH * 0.85);
       if (reduce) return;
       l1.style.transform = `translateX(${-p * 14}vw)`;
       l2.style.transform =
@@ -52,8 +56,16 @@ function Hero() {
       heroDraw();
     };
 
+    const onResize = () => {
+      if (window.innerWidth >= 900 || Math.abs(window.innerHeight - layoutH) > 80) {
+        layoutH = window.innerHeight;
+      }
+      heroDraw();
+    };
+
     window.addEventListener("scroll", heroDraw, { passive: true });
-    window.addEventListener("resize", heroDraw);
+    window.addEventListener("resize", onResize);
+    window.addEventListener("orientationchange", onResize);
     heroDraw();
 
     if (!reduce) {
@@ -63,7 +75,8 @@ function Hero() {
     return () => {
       window.clearTimeout(onTimer);
       window.removeEventListener("scroll", heroDraw);
-      window.removeEventListener("resize", heroDraw);
+      window.removeEventListener("resize", onResize);
+      window.removeEventListener("orientationchange", onResize);
       if (!reduce) {
         hero.removeEventListener("pointermove", onPointerMove);
       }
