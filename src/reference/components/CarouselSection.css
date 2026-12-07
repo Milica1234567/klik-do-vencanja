@@ -4,13 +4,6 @@
   overflow: hidden;
 }
 
-@media (max-width: 899px) {
-  .dz {
-    overflow-anchor: none;
-    overscroll-behavior-y: none;
-  }
-}
-
 .dz__head {
   padding: 0 var(--pad);
   max-width: 1360px;

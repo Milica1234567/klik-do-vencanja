@@ -289,15 +289,13 @@
 }
 
 @media (max-width: 899px) {
-  /* Kraći scrub — manje "skakanja" između scena na telefonu */
+  /* Shorter pin so scroll can leave this scene cleanly on phones */
   .sc {
-    height: 320vh;
-    overflow-anchor: none;
+    height: 220vh;
   }
 
   .st {
     height: 100svh;
-    overflow-anchor: none;
   }
 
   .st .ctr {

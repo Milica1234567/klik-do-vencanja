@@ -427,6 +427,21 @@
   }
 }
 
+@media (max-width: 899px) {
+  /* Let vertical page scroll pass through the marquee on Android/iOS */
+  .invitation-showcase,
+  .invitation-showcase__stage,
+  .invitation-marquee,
+  .invitation-marquee__track {
+    touch-action: pan-y;
+  }
+
+  .invitation-showcase__stage {
+    overflow-x: hidden;
+    overflow-y: visible;
+  }
+}
+
 @media (max-width: 600px) {
   .invitation-marquee {
     --marquee-stagger-scale: 0.22;
