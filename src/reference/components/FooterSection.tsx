@@ -53,7 +53,9 @@ function FooterSection() {
         </div>
       </div>
       <div className="ft2__bar">
-        <span>© 2026 Klik do venčanja</span>
+        <span>
+          © 2026 <span className="ft2__bar-brand">Klik do venčanja</span>
+        </span>
         <a href="#top">Na vrh ↑</a>
       </div>
     </footer>

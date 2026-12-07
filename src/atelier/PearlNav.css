@@ -31,10 +31,11 @@
 .pearl-nav__brand {
   position: relative;
   z-index: 2;
-  font-family: var(--pearl-serif);
-  font-size: 1.4rem;
-  font-weight: 500;
-  letter-spacing: -0.015em;
+  font-family: "Jost", system-ui, sans-serif;
+  font-size: 1.15rem;
+  font-style: normal;
+  font-weight: 400;
+  letter-spacing: 0.02em;
   color: var(--pearl-ink);
   text-decoration: none;
   cursor: pointer;
@@ -236,7 +237,7 @@ body.pearl-nav-open {
 @media (min-width: 900px) and (max-width: 1400px) and (hover: none),
   (min-width: 900px) and (max-width: 1400px) and (pointer: coarse) {
   .pearl-nav__brand {
-    font-size: 1.65rem;
+    font-size: 1.15rem;
   }
 
   .pearl-nav__links {

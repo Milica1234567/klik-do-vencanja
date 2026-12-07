@@ -17,10 +17,16 @@
   gap: 1rem 2rem;
 }
 
+.ft2__logo,
+.ft2__bar-brand {
+  font-family: var(--sans);
+  font-style: normal;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+
 .ft2__logo {
-  font-family: var(--serif);
-  font-style: italic;
-  font-size: 1.7rem;
+  font-size: 1.15rem;
 }
 
 .ft2__nav {

@@ -32,17 +32,14 @@
   .dz__head h2 {
     white-space: normal;
   }
-
-  .dz__head p {
-    max-width: 28rem;
-  }
 }
 
 .dz__head p {
-  max-width: 22rem;
+  max-width: none;
   margin: 0;
   line-height: 1.6;
   color: var(--soft);
+  white-space: nowrap;
 }
 
 /* Prilagođavanje originalnog InvitationShowcase karusela bojama i stilu sajta */

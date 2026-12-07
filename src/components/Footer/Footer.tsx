@@ -60,7 +60,10 @@ function Footer() {
         </div>
       </div>
       <div className="footer__bar">
-        <span>© {new Date().getFullYear()} Klik do venčanja</span>
+        <span>
+          © {new Date().getFullYear()}{" "}
+          <span className="footer__bar-brand">Klik do venčanja</span>
+        </span>
         <button type="button" className="footer__top" onClick={scrollToTop}>
           Na vrh ↑
         </button>

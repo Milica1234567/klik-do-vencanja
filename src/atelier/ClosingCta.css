@@ -136,9 +136,11 @@
 }
 
 .pearl-footer__logo {
-  font-family: var(--pearl-serif);
-  font-size: 1.55rem;
-  font-weight: 500;
+  font-family: "Jost", system-ui, sans-serif;
+  font-size: 1.15rem;
+  font-style: normal;
+  font-weight: 400;
+  letter-spacing: 0.02em;
   color: var(--pearl-ink);
   text-decoration: none;
 }
