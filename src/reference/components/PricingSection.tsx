@@ -39,7 +39,7 @@ const PACKAGES = [
   },
   {
     name: "EXCLUSIVE",
-    price: "Od 180 €",
+    price: "Od 150 €",
     desc: "Za potpuno unikatan dizajn i dodatne funkcionalnosti",
     bg: "#EFD7CF",
     featured: false,

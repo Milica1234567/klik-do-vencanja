@@ -15,8 +15,14 @@
 }
 
 html.kdv-ref {
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
   background: var(--cream);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html.kdv-ref {
+    scroll-behavior: smooth;
+  }
 }
 
 body.kdv-ref {

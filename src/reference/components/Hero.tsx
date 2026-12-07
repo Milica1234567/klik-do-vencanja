@@ -95,24 +95,23 @@ function Hero() {
                   preserveAspectRatio="none"
                   aria-hidden="true"
                 >
-                  <path
-                    pathLength={1}
-                    d="M4 15 C 120 4, 240 21, 360 10 S 540 7, 596 13"
-                  />
+                  <path d="M4 15 C 120 4, 240 21, 360 10 S 540 7, 596 13" />
                 </svg>
               </i>
             </span>
           </h1>
-          <p className="hero__sub">
-            <span>
-              Vaša ljubav. Vaši ljudi.
-              <br />
-              Jedan link koji ih okuplja.
-            </span>
-          </p>
-          <a className="btn" href="#pozivnice">
-            Pronađite svoju pozivnicu
-          </a>
+          <div className="hero__lower">
+            <p className="hero__sub">
+              <span>
+                Vaša ljubav. Vaši ljudi.
+                <br />
+                Jedan link koji ih okuplja.
+              </span>
+            </p>
+            <a className="btn" href="#pozivnice">
+              Pronađite svoju pozivnicu
+            </a>
+          </div>
         </div>
         <div className="ghost" id="gh" ref={ghRef} aria-hidden="true">
           <div className="gt">

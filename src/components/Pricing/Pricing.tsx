@@ -43,7 +43,7 @@ const pricingPlans: PricingPlan[] = [
   {
     name: "Exclusive",
     subtitle: "Za potpuno unikatan dizajn i dodatne funkcionalnosti",
-    price: "Od 180 Ôé¼",
+    price: "Od 150 €",
     features: [
       "Sve iz Signature paketa",
       "Dizajn kreiran potpuno od nule",

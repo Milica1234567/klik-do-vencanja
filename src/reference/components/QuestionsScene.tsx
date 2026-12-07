@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import type { CSSProperties } from "react";
-import { BD, CTM } from "../data/themes";
+import { BD } from "../data/themes";
 import "./QuestionsScene.css";
 
 function cl(v: number, a?: number, b?: number) {
@@ -129,20 +129,29 @@ function QuestionsScene() {
       phw.style.opacity = String(sw);
 
       /* kartice */
-      const side = window.innerWidth >= 620;
       const pw = sph.offsetWidth / 2;
       cardRefs.current.forEach((c, i) => {
         if (!c) return;
         const cp = io(cl((C - i * 0.11) / 0.55));
-        const t: [number, number, number] = side
-          ? [
-              [-1, -1, 1, 1][i] * ((pw + c.offsetWidth / 2) / vw + 2.4),
-              [-17, 13, -9, 21][i],
-              0,
-            ]
-          : CTM[i];
+
+        if (mobile) {
+          /* U ekranu + blagi stagger (ne ravan 2×2, ne isečeno) */
+          const xTarget = [-20.5, -21.5, 23, 22][i] * vw;
+          const yTarget = [-25, 19, -20, 30][i] * vh;
+          const rot = [-2, 2, 2, -2][i];
+          const half = c.offsetWidth / 2;
+          const maxX = Math.max(half + 4, window.innerWidth / 2 - half - 10);
+          const xPx = Math.max(-maxX, Math.min(maxX, xTarget));
+          c.style.opacity = String(cp);
+          c.style.transform = `translate(-50%,-50%) translate(${xPx * cp}px,${yTarget * cp + 2.2 * vh}px) rotate(${rot * cp}deg) scale(${lerp(0.25, 1, cp)})`;
+          return;
+        }
+
+        const x =
+          [-1, -1, 1, 1][i] * ((pw + c.offsetWidth / 2) / vw + 2.4);
+        const y = [-17, 13, -9, 21][i];
         c.style.opacity = String(cp);
-        c.style.transform = `translate(-50%,-50%) translate(${t[0] * vw * cp}px,${t[1] * vh * cp + (mobile ? 3 * vh : 3 * vh)}px) rotate(${t[2] * cp}deg) scale(${lerp(0.25, 1, cp)})`;
+        c.style.transform = `translate(-50%,-50%) translate(${x * vw * cp}px,${y * vh * cp + 3 * vh}px) rotate(0deg) scale(${lerp(0.25, 1, cp)})`;
       });
 
       const so = cl((u - 0.9) / 0.08);

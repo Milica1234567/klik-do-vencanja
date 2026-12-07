@@ -48,17 +48,19 @@ function ScrollToHash() {
 
   useEffect(() => {
     if (!hash) {
-      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+      // Only jump to top on real route changes — never while the user is scrolling.
+      window.scrollTo({ top: 0, left: 0, behavior: "auto" });
       return;
     }
 
     const id = hash.replace("#", "");
-    requestAnimationFrame(() => {
+    const timer = window.setTimeout(() => {
       const el = document.getElementById(id);
       if (el) {
-        el.scrollIntoView({ behavior: "smooth", block: "start" });
+        el.scrollIntoView({ behavior: "auto", block: "start" });
       }
-    });
+    }, 0);
+    return () => window.clearTimeout(timer);
   }, [pathname, hash]);
 
   return null;

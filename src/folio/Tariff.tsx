@@ -39,7 +39,7 @@ const plans: Plan[] = [
   },
   {
     name: "Exclusive",
-    price: "Od 180 €",
+    price: "Od 150 €",
     blurb: "Za potpuno unikatan dizajn i dodatne funkcionalnosti",
     features: [
       "Sve iz Signature paketa",
